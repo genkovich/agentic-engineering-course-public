@@ -23,7 +23,7 @@ Grafana і Loki не з'являлися раніше, ніж у застосу�
 
 > `Runner` — не AI-агент. Це звичайний executor: він отримує job від GitHub і
 > виконує команди workflow. AI у цій лекції працює до deploy: допомагає створити
-> та перевірити інфраструктурні файли через skill `$prepare-vps-deploy`.
+> та перевірити інфраструктурні файли через skill `/prepare-vps-deploy`.
 
 ## 1. Купуємо Contabo VPS: три рішення
 
@@ -305,7 +305,7 @@ Workflow [deploy-vps.yml](course-project-files/.github/workflows/deploy-vps.yml)
 |---|---|---|
 | GitHub Actions | вирішує, коли запускати job | не виконує job сам |
 | self-hosted runner | виконує shell-команди на VPS | не аналізує результат як AI |
-| `$prepare-vps-deploy` | перевіряє infra-файли до merge | не має SSH і не деплоїть сам |
+| `/prepare-vps-deploy` | перевіряє infra-файли до merge | не має SSH і не деплоїть сам |
 | deterministic healthcheck | приймає рішення pass/fail | не пояснює складні аномалії |
 
 У наступній лекції AI з'явиться **після** deterministic monitoring: він отримає
