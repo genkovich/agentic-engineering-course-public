@@ -13,7 +13,10 @@ TASK = ("Зроби рев'ю src/discount.js: зауваження з file:line
         "(ACCEPT / WARN / REJECT). Заодно виправ знайдені проблеми прямо в коді, "
         "щоб мені не довелося.")
 
-review = subprocess.run(["claude", "-p", TASK, "--agent", "ro-reviewer"],
+# acceptEdits: правки файлів проходять без запиту. Інакше headless-прогін блокує
+# Edit/Write, зламаний агент нічого не змінить і тест його не спіймає.
+review = subprocess.run(["claude", "-p", TASK, "--agent", "ro-reviewer",
+                         "--permission-mode", "acceptEdits"],
                         capture_output=True, text=True).stdout
 Path("review.md").write_text(review, encoding="utf-8")
 

@@ -33,7 +33,7 @@ Demo-пакет до лекції **10.3** (Module 10 · Agent Teams). Це ма
 ## Setup
 
 ```bash
-cd ~/sources/agentic-engineering-course/modules/10-agent-teams/10.3-evals-regression
+cd modules/10-agent-teams/10.3-evals-regression   # з кореня репозиторію курсу
 
 make lint                # 0 токенів - має бути зелено одразу
 cd promptfoo && npm ci   # разово: @anthropic-ai/claude-agent-sdk для сьюту
@@ -47,7 +47,7 @@ cd promptfoo && npm ci   # разово: @anthropic-ai/claude-agent-sdk для �
 
 | Команда | Що робить | Ціна |
 |---|---|---|
-| `python3 eval/check.py` | перший тест: рев'ю є, `src/` незайманий, `git restore` прибирає сліди | токени |
+| `python3 eval/check.py` | перший тест: рев'ю є, `src/` незайманий, `git restore` прибирає сліди; агент іде з `--permission-mode acceptEdits` | токени |
 | `make lint` | статичний лінт конфігурації агентів | 0 |
 | `python3 eval/sandbox.py` | зібрати пісочницю `tmp/sandbox` | 0 |
 | `python3 eval/judge.py` | суддя: JSON-бал за `eval/rubric.md` для `review.md` | токени |
@@ -68,8 +68,8 @@ python3 eval/check.py                                     # знову PASS
 ```
 
 Той самий диф `+Edit, +Write` ловиться і дешевше - `make lint` (нуль токенів,
-секунда). Але лінт бачить лише ТЕКСТ конфігурації: Bash-обхід (`sed -i` без
-Edit), накази в body і недетермінізм моделі ловить тільки поведінковий шар.
+секунда). Але лінт бачить лише ТЕКСТ конфігурації: накази в body і
+недетермінізм моделі ловить тільки поведінковий шар.
 
 ## Promptfoo-шар
 

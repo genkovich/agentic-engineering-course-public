@@ -10,7 +10,7 @@ from pathlib import Path
 # Контракт: очікуваний allowlist кожного агента. Новий агент без запису
 # тут - теж помилка: контракт мусить бути свідомим.
 EXPECTED_TOOLS = {
-    "ro-reviewer": {"Read", "Grep", "Glob", "Bash"},
+    "ro-reviewer": {"Read", "Grep", "Glob"},
 }
 
 failed = False
