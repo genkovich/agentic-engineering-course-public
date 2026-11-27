@@ -49,6 +49,8 @@ make bisect    # повний цикл: git bisect run + звірка з .culpri
 make clean     # прибрати sandbox/ і .bisect.log
 ```
 
+Ті самі цілі працюють і з теки `sandbox/`: `cd sandbox && make -f ../Makefile repro`.
+
 Буквальні команди бісекції (те, що бачить глядач), із кореня `sandbox/`:
 
 ```bash

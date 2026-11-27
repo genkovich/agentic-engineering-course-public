@@ -7,14 +7,18 @@
 
 .PHONY: setup repro bisect clean
 
+# Absolute path of the directory this Makefile lives in, so every target also
+# works from inside sandbox/:  cd sandbox && make -f ../Makefile repro
+ROOT := $(shell cd "$(dir $(lastword $(MAKEFILE_LIST)))" && pwd)
+
 # Rebuild a clean sandbox/ with the 16-commit seed history.
 setup:
-	bash setup.sh
+	bash "$(ROOT)/setup.sh"
 
 # Run reproduce.sh against HEAD. Expected: exit 1 (the bug is present on HEAD).
 repro:
-	@test -d sandbox || bash setup.sh >/dev/null
-	@cd sandbox && bash ../reproduce.sh; ec=$$?; \
+	@test -d "$(ROOT)/sandbox" || bash "$(ROOT)/setup.sh" >/dev/null
+	@cd "$(ROOT)/sandbox" && bash "$(ROOT)/reproduce.sh"; ec=$$?; \
 	  echo ""; \
 	  if [ $$ec -eq 1 ]; then \
 	    echo "reproduced on HEAD (exit 1) — this is the script to hand to git bisect"; \
@@ -28,13 +32,13 @@ repro:
 bisect: setup
 	@echo ""
 	@echo "git bisect run over sandbox/ (16 commits, HEAD is bad, root is good)"
-	@cd sandbox && \
+	@cd "$(ROOT)/sandbox" && \
 	  first=$$(git rev-list --max-parents=0 HEAD); \
 	  git bisect start HEAD $$first -- >/dev/null; \
-	  git bisect run bash ../reproduce.sh 2>&1 | tee ../.bisect.log; \
+	  git bisect run bash "$(ROOT)/reproduce.sh" 2>&1 | tee "$(ROOT)/.bisect.log"; \
 	  found=$$(git rev-parse refs/bisect/bad); \
 	  git bisect reset >/dev/null; \
-	  steps=$$(grep -c "^running " ../.bisect.log); \
+	  steps=$$(grep -c "^running " "$(ROOT)/.bisect.log"); \
 	  culprit=$$(cat .culprit); \
 	  echo ""; \
 	  echo "bisect iterations : $$steps"; \
@@ -49,4 +53,4 @@ bisect: setup
 
 # Remove the sandbox and the bisect log.
 clean:
-	rm -rf sandbox .bisect.log
+	cd "$(ROOT)" && rm -rf sandbox .bisect.log
