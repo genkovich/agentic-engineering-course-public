@@ -5,11 +5,12 @@
 # unrelated branches/PRs (e.g. claude/*) are left untouched. Safe to re-run.
 set -e
 
-GH_DEMO_REPO="${GH_DEMO_REPO-genkovich/course-project}"
+GH_DEMO_REPO="${GH_DEMO_REPO:-}"
 DEMO_BRANCHES=("feat/token-refresh" "feat/rate-limit")
 
 if [ -z "$GH_DEMO_REPO" ]; then
-  echo "GH_DEMO_REPO is empty — local-only mode, nothing remote to clean."
+  echo "GH_DEMO_REPO is not set: local-only mode, nothing remote to clean."
+  echo "   To clean your own demo repo: GH_DEMO_REPO=your-login/your-repo make cleanup-prs"
   exit 0
 fi
 

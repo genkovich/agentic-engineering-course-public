@@ -2,19 +2,24 @@
 # setup.sh [sandbox|rules|perms] — build sandbox/ for the 9.4 Pull Requests
 # screencasts. Unlike 6.8 and 9.2-9.3, `gh pr create` talks to the real GitHub API, so
 # a fully-local fixture is impossible. The fixture here is a deterministic local
-# SEED (history, branches, code, configs) PLUS a real `origin` on GitHub.
+# SEED (history, branches, code, configs) PLUS, when GH_DEMO_REPO is set, a real
+# `origin` on GitHub.
 #
 # Modes — one start state per screencast (each wipes sandbox/ and rebuilds):
-#   sandbox  base repo + pushed feat/token-refresh + demo issue; CLAUDE.md has
+#   sandbox  base repo + feat/token-refresh (pushed, with a demo issue, when
+#            GH_DEMO_REPO is set); CLAUDE.md has
 #            NO PR section, no PR template, default permissions  -> SC#1
 #   rules    base + .github/pull_request_template.md + `## Pull requests` in
 #            CLAUDE.md + fix-issue skill + a 2nd branch feat/rate-limit -> SC#2
 #   perms    base + .claude/settings.json (allow gh pr create / ask gh pr merge) -> SC#3
 #
-# Remote: GH_DEMO_REPO defaults to genkovich/course-project. Set it empty
-# (GH_DEMO_REPO= make sandbox) for a network-free local build — handy for
-# verifying the seed without touching GitHub. Re-runnable: cleans the remote
-# demo branches/PRs first, then force-pushes a fresh seed.
+# Remote: GH_DEMO_REPO has NO default. Unset or empty = a fully local build:
+# sandbox/ is created, nothing is pushed, `gh` is never called. To wire a real
+# origin, point it at YOUR OWN throwaway repo:
+#   GH_DEMO_REPO=your-login/your-repo make sandbox
+# Use a repo made for this demo only: the script force-pushes `main` and the
+# demo branches there. Re-runnable: cleans the remote demo branches/PRs first,
+# then force-pushes a fresh seed.
 set -e
 
 MODE="${1:-sandbox}"
@@ -26,7 +31,7 @@ esac
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TEMPLATE="$ROOT/template"
 SB="$ROOT/sandbox"
-GH_DEMO_REPO="${GH_DEMO_REPO-genkovich/course-project}"
+GH_DEMO_REPO="${GH_DEMO_REPO:-}"
 
 rm -rf "$SB"
 mkdir -p "$SB"
@@ -231,7 +236,7 @@ fi
 # Working-tree-only secret (git-ignored), parallel to 6.8's secret-guard prop.
 printf 'API_KEY=sk-demo-not-a-real-key\n' > .env
 
-# ── 5. remote wiring on GitHub (skipped when GH_DEMO_REPO is empty) ─────────
+# ── 5. remote wiring on GitHub (skipped when GH_DEMO_REPO is unset/empty) ───
 if [ -n "$GH_DEMO_REPO" ]; then
   echo ""
   echo "→ wiring origin to git@github.com:$GH_DEMO_REPO and pushing seed…"
@@ -256,12 +261,18 @@ if [ -n "$GH_DEMO_REPO" ]; then
   echo "   demo issue: #${ISSUE:-?}  (slides/voice use #214 illustratively — substitute the real number on camera)"
 else
   echo ""
-  echo "GH_DEMO_REPO empty — local-only build, no remote wiring (no push, no issue)."
+  echo "GH_DEMO_REPO is not set: local-only build, no remote wiring (no push, no issue)."
+  echo "   To open real PRs, use your own throwaway GitHub repo:"
+  echo "   GH_DEMO_REPO=your-login/your-repo make $MODE"
 fi
 
 echo ""
 echo "✅ sandbox ready at $SB  (mode: $MODE)"
 echo "   cd sandbox && git log --oneline --all   # seed history + feature branch(es)"
 echo "   git diff main..feat/token-refresh        # the change the agent summarises into a PR"
-[ "$MODE" = "rules" ] && echo "   cat .github/pull_request_template.md     # structure the platform injects into every PR"
-[ "$MODE" = "perms" ] && echo "   cat .claude/settings.json                # allow gh pr create / ask gh pr merge"
+if [ "$MODE" = "rules" ]; then
+  echo "   cat .github/pull_request_template.md     # structure the platform injects into every PR"
+fi
+if [ "$MODE" = "perms" ]; then
+  echo "   cat .claude/settings.json                # allow gh pr create / ask gh pr merge"
+fi
