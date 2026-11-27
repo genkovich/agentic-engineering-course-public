@@ -1,9 +1,9 @@
-# 11.5 - Claude Code в команді: від пілота до стандарту
+# Урок 4 модуля 11 - Claude Code в команді: від пілота до стандарту
 
-Демо-кіт до лекції 11.5. Три сцени наживо: командний репозиторій, managed settings і телеметрія OTel.
+Демо-кіт до уроку 4 модуля 11 (11.4). Тека кіту називається `11.6-team-adoption`, це стара нумерація. Три сцени наживо: командний репозиторій, managed settings і телеметрія OTel.
 
 ```
-11.5-team-adoption/
+11.6-team-adoption/
 ├── team-repo/          # демо-репо очима нового розробника (Скринкаст #1)
 ├── team-marketplace/   # мінімальний marketplace-репо з одним плагіном
 ├── managed/            # managed-settings.json + install/uninstall (Скринкаст #2)
@@ -34,14 +34,16 @@
 
 **Що показуємо:** новий розробник клонує командний репозиторій і за одне підтвердження довіри отримує весь сетап: permissions, marketplace, плагіни, CLAUDE.md.
 
-> ⚠️ Перед записом: `extraKnownMarketplaces` у `team-repo/.claude/settings.json` і `strictKnownMarketplaces` у `managed/managed-settings.json` вказують на `your-org/team-marketplace` як заглушку. Заміни на реальний github-репо АБО, для локального запису, залий `team-marketplace/` на власний приватний github і онови обидва посилання. Локальний шлях у `extraKnownMarketplaces` авто-пропозицію не тригерить (лише git-джерела) - це поведінка з docs, перевір на своєму білді.
+> ⚠️ Перед запуском заміни на свій репозиторій: `extraKnownMarketplaces` у `team-repo/.claude/settings.json` і `strictKnownMarketplaces` у `managed/managed-settings.json` містять заглушку `your-org/team-marketplace`, такого репозиторію не існує. Залий теку `team-marketplace/` у власний github-репозиторій (можна приватний) і в обох файлах постав `логін/назва-репо`. Локальний шлях у `extraKnownMarketplaces` авто-пропозицію не тригерить (лише git-джерела) - це поведінка з docs, перевір на своєму білді.
 
 1. Свіжий клон: `git clone <repo> && cd team-repo`.
 2. `cat .claude/settings.json` - показати allow/deny, `extraKnownMarketplaces`, `enabledPlugins`.
 3. `ls .claude/skills/` - два командні skills (`run-checks`, `create-pr`).
 4. Запустити `claude` у корені - зʼявляється trust dialog зі списком правил проєкту. Підтвердити.
-5. Прийняти пропозицію встановити marketplace команди; `/plugin` показує `team-standards` активним.
-6. Спитати агента: «які критичні правила цього сервісу?» - відповідь зі структури CLAUDE.md без додаткового налаштування.
+5. Прийняти пропозицію встановити marketplace команди. Якщо пропозиція не зʼявилась, додай його сам: `claude plugin marketplace add логін/назва-репо`.
+6. Встановити плагін: `claude plugin install team-standards@team-standards`.
+7. Перевірити: `/plugin` показує `team-standards` активним.
+8. Спитати агента: «які критичні правила цього сервісу?» - відповідь зі структури CLAUDE.md без додаткового налаштування.
 
 **Кадр-висновок:** онбординг = `git clone` + одне підтвердження довіри.
 
