@@ -58,13 +58,15 @@ make demo  # прогнати end-to-end
 
 ### Module 6 SDLC toolkit
 
-```bash
-cd modules/6-sdlc/sdlc
-claude --plugin-dir ./plugin
-# далі в Claude Code: /sdlc:interview <your-slug>
+У Claude Code:
+
+```
+/plugin marketplace add genkovich/sdlc
+/plugin install sdlc@sdlc
+# далі: /sdlc:interview <your-slug>
 ```
 
-Toolkit з 21 skill і 11 агентами (interview, write-prd, architecture-design, …) і шаблонами артефактів. Можна підключити як plugin, скопіювати шаблони у свій репо рукою, або взяти за reference для домашки Module 6. Детально — у [`modules/6-sdlc/sdlc/README.md`](modules/6-sdlc/sdlc/README.md) з мапою лекцій до файлів.
+Плагін живе в окремому репозиторії [genkovich/sdlc](https://github.com/genkovich/sdlc). У [`modules/6-sdlc/sdlc/`](modules/6-sdlc/sdlc/README.md) лежать приклади артефактів, шаблони документів і мапа лекцій до скілів.
 
 ### Module 8 demos
 
@@ -127,13 +129,11 @@ make run                    # MCP-сервер на stdio; make run-http — Str
     ├── 6-sdlc/
     │   ├── README.md
     │   ├── 6.8-git-workflow/        GitHub Flow, коміти, bisect, відкат, секрет-guard (6.8)
-    │   └── sdlc/                    SDLC toolkit (знімок v4.5.1)
-    │       ├── README.md            мапа лекцій → файлів, способи використання
+    │   └── sdlc/                    приклади артефактів і шаблони; плагін у github.com/genkovich/sdlc
+    │       ├── README.md            як поставити плагін, мапа лекцій → скілів
     │       ├── 00-overview/         DoR / DoD / process map / MVP-vs-Full
     │       ├── document-templates/  cross-feature / legacy / manual snippets
-    │       ├── plugin/              Claude Code plugin: 21 skill + 11 агентів (sdlc:*)
-    │       ├── examples/            course-lesson-mvp / goals-tracking / rate-limiting
-    │       └── scripts/             generate-gates.sh, sdlc_lint.py
+    │       └── examples/            course-lesson-mvp / goals-tracking / rate-limiting
     ├── 7-execution-scale/           патерни виконання, 7 runnable демо (Module 7)
     │   ├── README.md                мапа патернів → лекцій, як запустити
     │   ├── 7.1-execution-map/       seed-домен snippets + мапа «задача → патерн» (7.1)
