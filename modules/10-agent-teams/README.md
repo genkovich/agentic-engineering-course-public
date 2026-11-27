@@ -10,6 +10,8 @@
 | 10.2 | Custom Subagents — авторинг спеціалізованих агентів | [10.2-custom-subagents](./10.2-custom-subagents) |
 | 10.3 | Evals і регресійне тестування агентів — golden-task evals для `.claude/` | [10.3-evals-regression](./10.3-evals-regression) |
 | 10.4 | Agent Teams — команди агентів-пірів | [10.4-agent-teams](./10.4-agent-teams) |
+| 10.5 | Agentic Debugging - reproduce-скрипт і `git bisect run` | [10.5-agentic-debugging](./10.5-agentic-debugging) |
+| 10.6 | Long-running harness - довгий прогін послідовними сесіями | [10.6-long-running-harness](./10.6-long-running-harness) |
 
 Demo 10.1 — runnable монореп із чотирма незалежними пошуковими поверхнями (billing з ризиком
 округлення й знижок, queue з тонким багом дубль-requeue, auth із трьох файлів під fan-out,
@@ -27,9 +29,9 @@ model-per-agent, `code-explainer-vague`/`code-explainer-proactive` для auto-d
 
 Demo 10.3 — runnable harness, що ставиться до `.claude/` як до **версіонованої конфігурації
 агента** і захищає її **малим golden-task регресійним сьютом + детермінованими чекерами**:
-реальний `claude -p` на golden-задачах, `check.sh` (exit 0/1) ловить регресії конфігурації.
-Канонічна структура `tests/agent/cases/<case>/{prompt,setup,check}.sh` + детермінований
-`make check` без токенів (CI/pre-commit-шар).
+реальний `claude -p` на golden-задачі, `eval/check.py` (PASS/FAIL, exit 0/1) ловить регресії
+конфігурації. Поруч `make lint` без токенів (CI-шар), суддя `eval/judge.py` і ті самі кейси
+в Promptfoo (`make eval-one`, `make evals`).
 
 Demo 10.4 — пісочниця **одного наскрізного прогону** лекції 10.4: команда з трьох
 тіммейтів-пірів (billing-owner / queue-owner / reports-owner) будує фічу «звіт по знижках»
@@ -41,8 +43,21 @@ Demo 10.4 — пісочниця **одного наскрізного прог�
 хук-блок з фідбеком, «команда вмирає — список задач лишається». Запис лише інтерактивно:
 headless `claude -p` команду не спавнить.
 
+Demo 10.5 - безтокенний `git bisect run`: `make setup` будує `sandbox/` із 16 seed-комітами
+крихітного Node-пакета `billing`, у коміт #9 підсаджено регрес. `reproduce.sh` відтворює баг
+простим exit 0/1, `make repro` показує його на HEAD, `make bisect` доходить до винного коміту
+за ~4 кроки і звіряє його з `.culprit` (PASS/FAIL). Чистий node + git, без npm. Сценарії в
+`screencast-prompts.md`.
+
+Demo 10.6 - пісочниця довгого прогону: бриф гри-платформера `hopper` у `sandbox/CLAUDE.md`,
+ролі `harness/initializer.md`, `coder.md`, `evaluator.md` і шаблон `handoff-template.md`.
+`harness/run.sh --yes` (із теки `sandbox/`) жене послідовні headless-сесії `claude -p`: кожна
+починає зі свіжого контексту, пам'ять між ними лише на диску (`feature-list.json`,
+`handoff.md`, git). Прогін платний, ~1-2 години. Окремих `README.md`, `Makefile` і `setup.sh`
+у цьому demo немає, усе лежить одразу в `sandbox/`.
+
 ## Convention
 
-Слуги — `N-topic` (`10-agent-teams`) + `N.M-subtopic` (`10.3-evals-regression`), як в інших
-модулях. Demo має `README.md`, `Makefile`, `screencast-prompts.md` і самодостатній harness.
+Слаги — `N-topic` (`10-agent-teams`) + `N.M-subtopic` (`10.3-evals-regression`), як в інших
+модулях. Demo має `README.md`, `Makefile`, `screencast-prompts.md` і самодостатній harness (виняток - 10.6).
 `modules/README.md` (корінь) — загальна Module → Artifacts мапа.

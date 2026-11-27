@@ -70,12 +70,12 @@ Reference приклади з лекцій (для Шляху A capstone, нап
 | Lecture | Тема | Артефакт |
 |---|---|---|
 | 6.1 | SDLC через артефакти — мапа фаз і гейтів | [sdlc/README.md](./6-sdlc/sdlc/README.md), [00-overview/](./6-sdlc/sdlc/00-overview/) |
-| 6.2 | Gate 1: словник домену → idea-brief | [fix-term](./6-sdlc/sdlc/plugin/skills/fix-term/), [interview](./6-sdlc/sdlc/plugin/skills/interview/) |
-| 6.3 | PRD | [write-prd](./6-sdlc/sdlc/plugin/skills/write-prd/) |
-| 6.4 | Architecture Design (arc42 + ADR + C4) | [architecture-design](./6-sdlc/sdlc/plugin/skills/architecture-design/) |
-| 6.5 | Sequence diagrams + data model | [complete-sequence-diagrams](./6-sdlc/sdlc/plugin/skills/complete-sequence-diagrams/), [generate-data-model](./6-sdlc/sdlc/plugin/skills/generate-data-model/) |
-| 6.6 | API contracts (OpenAPI) | [api-forge](./6-sdlc/sdlc/plugin/skills/api-forge/) |
-| 6.7 | Tasks breakdown + test plan | [break-tasks](./6-sdlc/sdlc/plugin/skills/break-tasks/), [plan-tests](./6-sdlc/sdlc/plugin/skills/plan-tests/) |
+| 6.2 | Gate 1: словник домену → idea-brief | [fix-term](https://github.com/genkovich/sdlc/tree/main/plugin/skills/fix-term), [interview](https://github.com/genkovich/sdlc/tree/main/plugin/skills/interview) |
+| 6.3 | PRD | [write-prd](https://github.com/genkovich/sdlc/tree/main/plugin/skills/write-prd) |
+| 6.4 | Architecture Design (arc42 + ADR + C4) | [architecture-design](https://github.com/genkovich/sdlc/tree/main/plugin/skills/architecture-design) |
+| 6.5 | Sequence diagrams + data model | [complete-sequence-diagrams](https://github.com/genkovich/sdlc/tree/main/plugin/skills/complete-sequence-diagrams), [generate-data-model](https://github.com/genkovich/sdlc/tree/main/plugin/skills/generate-data-model) |
+| 6.6 | API contracts (OpenAPI) | [api-forge](https://github.com/genkovich/sdlc/tree/main/plugin/skills/api-forge) |
+| 6.7 | Tasks breakdown + test plan | [break-tasks](https://github.com/genkovich/sdlc/tree/main/plugin/skills/break-tasks), [plan-tests](https://github.com/genkovich/sdlc/tree/main/plugin/skills/plan-tests) |
 | 6.8 | Git з агентом: GitHub Flow, короткі гілки, малі коміти, чанкування, bisect, відкат, секрет-guard | [6-sdlc/6.8-git-workflow](./6-sdlc/6.8-git-workflow) |
 
 Артефакт модуля — toolkit `6-sdlc/sdlc/` (на нього посилаються LMS-уроки), модульний README з мапою лекцій: [6-sdlc](./6-sdlc). Наскрізний приклад усіх артефактів однієї фічі — [sdlc/examples/course-lesson-mvp](./6-sdlc/sdlc/examples/course-lesson-mvp).
@@ -133,10 +133,11 @@ Reference приклади з лекцій (для Шляху A capstone, нап
 | 10.2 | Custom Subagents — авторинг спеціалізованих агентів | [10-agent-teams/10.2-custom-subagents](./10-agent-teams/10.2-custom-subagents) |
 | 10.3 | Evals і регресійне тестування агентів — golden-task evals для `.claude/` | [10-agent-teams/10.3-evals-regression](./10-agent-teams/10.3-evals-regression) |
 | 10.4 | Agent Teams — команди агентів-пірів | [10-agent-teams/10.4-agent-teams](./10-agent-teams/10.4-agent-teams) |
+| 10.5 | Agentic debugging: відтворення бага скриптом і `git bisect run` | [10-agent-teams/10.5-agentic-debugging](./10-agent-teams/10.5-agentic-debugging) |
 
 Демо 10.2 — authoring-фокус: шість авторських subagents (least privilege, model-per-agent, auto-delegation, persistent memory) + fixtures для spawn-restriction і scope-priority. `setup.sh` будує self-contained `sandbox/`.
 
-Демо 10.3 — runnable harness, що ставиться до `.claude/` як до версіонованої конфігурації агента: реальний `claude -p` на golden-задачах + детермінований `check.sh` (exit 0/1) ловить регресії конфігурації. Канонічна структура `tests/agent/cases/<case>/{prompt,setup,check}.sh`; `make check` — CI/pre-commit-шар без токенів.
+Демо 10.3 — runnable harness, що ставиться до `.claude/` як до версіонованої конфігурації агента: реальний `claude -p` на golden-задачі + детермінований `eval/check.py` (PASS/FAIL, exit 0/1) ловить регресії конфігурації. `make lint` дає CI/pre-commit-шар без токенів; ті самі кейси є в Promptfoo (`make eval-one`, `make evals`).
 
 Демо 10.4 — пісочниця наскрізного прогону Agent Teams: три тіммейти-піри будують фічу «звіт по знижках» на монорепі 10.1. `make sandbox` кладе в пісочницю env-флаг, quality-gate `task-gate.sh` (TaskCompleted, exit 2) і логер хук-подій ще до спавну; `make gate-test` перевіряє обидві гілки гейта без агентів. П'ять `🎬`-епізодів; механіку звірено живим прогоном. Запис лише інтерактивно — headless `claude -p` команду не спавнить.
 
@@ -152,7 +153,7 @@ Reference приклади з лекцій (для Шляху A capstone, нап
 | 11.3 | Мінімальні metrics і Docker logs, 20-хвилинний watcher та draft PR від AI-чергового | [11-production/11.3-observability-agent](./11-production/11.3-observability-agent) |
 | 11.4 | Дизайн з Claude: від дизайн-системи до першої сторінки | [11-production/11.4-first-page](./11-production/11.4-first-page) |
 | 11.5 | Професійний дизайн з Claude: Figma Official, Console і Pencil | [11-production/11.5-figma-pencil](./11-production/11.5-figma-pencil) |
-| 11.6 | Claude Code в команді: від пілота до стандарту | — |
+| 11.6 | Claude Code в команді: від пілота до стандарту | [11-production/11.6-team-adoption](./11-production/11.6-team-adoption) |
 
 Демо 11.2 дає copy-paste kit для реального `course-project`: production Dockerfile,
 SQLite volume, health route, GitHub self-hosted runner workflow і repo-native
