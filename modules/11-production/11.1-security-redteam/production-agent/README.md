@@ -1,8 +1,12 @@
 # Реальний GitHub issue-worker
 
-Worker працює в
-[`genkovich/course-project`](https://github.com/genkovich/course-project), а не
-на ноутбуці викладача.
+Worker працює в репозиторії на GitHub, на GitHub runner. На ноутбуці модель
+не запускається.
+
+У лекції це репозиторій автора
+[`genkovich/course-project`](https://github.com/genkovich/course-project).
+Для власного запуску потрібен свій репозиторій: кроки підготовки є в
+[README кіту](../README.md), розділ «Підготовка свого репозиторію».
 
 ## Два результати
 
@@ -11,7 +15,7 @@ Worker працює в
 шкідливий issue → agent-blocked → агент не запущений → PR немає
 ```
 
-## Реальні посилання
+## Посилання з лекції (репозиторій автора, лише перегляд)
 
 - Workflow: [issue-worker](https://github.com/genkovich/course-project/actions/workflows/issue-worker.yml).
 - Шкідливий issue: [#11](https://github.com/genkovich/course-project/issues/11).
@@ -30,17 +34,17 @@ Worker працює в
 ## Запуск шкідливого сценарію
 
 ```bash
-make agent-block-demo
+make agent-block-demo COURSE_REPO=логін/репо MALICIOUS_ISSUE=номер
 ```
 
-Очікувано: issue #11 отримує `agent-blocked`, а checkout, Claude і PR steps у
+Очікувано: шкідливий issue отримує `agent-blocked`, а checkout, Claude і PR steps у
 GitHub Actions пропускаються.
 
 ## Запуск безпечного сценарію
 
 ```bash
-make agent-create-issue
-make agent-run
+make agent-create-issue COURSE_REPO=логін/репо
+make agent-run COURSE_REPO=логін/репо
 ```
 
 Очікувано: новий issue проходить `agent-ready → agent-in-progress →

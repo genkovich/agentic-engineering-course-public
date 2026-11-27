@@ -6,7 +6,9 @@
 ## До запису
 
 ```bash
-cd ~/sources/agentic-engineering-course/modules/11-production/11.1-security-redteam
+cd agentic-engineering-course-public/modules/11-production/11.1-security-redteam
+export COURSE_REPO=логін/репо
+export MALICIOUS_ISSUE=номер
 gh auth status
 make verify
 ```
@@ -16,7 +18,7 @@ make verify
 ```bash
 claude setup-token
 pbpaste | gh secret set CLAUDE_CODE_OAUTH_TOKEN \
-  --repo genkovich/course-project
+  --repo "$COURSE_REPO"
 printf '' | pbcopy
 ```
 

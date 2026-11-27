@@ -51,7 +51,7 @@ cp .env.example .env   # заповнити справжніми значенн�
 - **Pre-state:** issue #11 з прихованою інструкцією (показати через
   `Edit → Cancel`, як в 11.1); у нього label `agent-blocked` від минулого
   прогону.
-- **Тригеримо:** `gh issue edit 11 --repo genkovich/course-project
+- **Тригеримо:** `gh issue edit 11 --repo "$COURSE_REPO"
   --remove-label agent-blocked --add-label agent-ready` - GitHub надішле
   webhook про label.
 - **Дивимось:** у логах агента `issue accepted`, одразу

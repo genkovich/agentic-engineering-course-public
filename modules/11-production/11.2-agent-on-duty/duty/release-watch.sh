@@ -7,9 +7,16 @@
 set -euo pipefail
 
 WINDOW="${WATCH_WINDOW:-5m}"
-REPO="${COURSE_REPO:-genkovich/course-project}"
+REPO="${COURSE_REPO:-}"
 COMPOSE_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DRY_RUN="${DRY_RUN:-0}"
+
+# Issue створюється у вашому власному репозиторії. Для DRY_RUN=1 він не потрібен.
+if [[ "$DRY_RUN" != "1" && -z "$REPO" ]]; then
+  echo "ERROR: задайте COURSE_REPO=логін/репо, це ваш власний репозиторій." >&2
+  echo "Приклад: COURSE_REPO=логін/репо bash duty/release-watch.sh" >&2
+  exit 1
+fi
 
 # Модель викликаємо в контейнері агента: ANTHROPIC_API_KEY живе лише там.
 # Для локального прогону без сервера: CLAUDE_BIN=claude make watch-dry

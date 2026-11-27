@@ -7,7 +7,7 @@
 set -euo pipefail
 
 number="${1:?usage: run-issue.sh <issue-number>}"
-REPO="${COURSE_REPO:-genkovich/course-project}"
+REPO="${COURSE_REPO:?задайте COURSE_REPO=логін/репо, це ваш власний репозиторій (у .env поруч із compose.yml)}"
 WORKDIR="$(mktemp -d /tmp/issue-XXXX)"
 trap 'rm -rf "$WORKDIR"' EXIT
 
