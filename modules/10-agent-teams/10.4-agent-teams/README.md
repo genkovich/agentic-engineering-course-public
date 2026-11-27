@@ -17,7 +17,7 @@ quality gate на `TaskCompleted` і фінал із shutdown.
 
 | Артефакт | Що робить |
 |---|---|
-| `.claude/settings.json` | env-флаг `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`, реєстрація хуків, permissions.allow для тестів і git |
+| `.claude/settings.json` | env-флаги `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` і `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` (без другого в команди немає списку задач, Task-інструментів), реєстрація хуків, permissions.allow для тестів і git |
 | `.claude/hooks/task-gate.sh` | quality gate з епізоду 4 лекції, дослівно: `node --test` зелений → exit 0; червоний → stderr-фідбек + exit 2, задача не закривається |
 | `.claude/hooks/task-log.sh` | пасивний інспектор: складає stdin-payload подій `TaskCreated` / `TaskCompleted` / `TeammateIdle` у `.claude/logs/team-events.jsonl` |
 | `packages/reports/__tests__/summary.test.js` | детермінована заміна навмисно flaky-тесту з 10.1 — інакше TaskCompleted-гейт мигав би випадковим червоним |
