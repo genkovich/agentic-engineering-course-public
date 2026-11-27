@@ -56,7 +56,22 @@
 
 1. Запускайте Claude Code з кореня проєкту, бо Claude Code читає `.claude/settings.json` з теки, звідки його запустили.
 2. Виконайте `/status` і знайдіть рядок `Setting sources`. Там перелічено прочитані файли. Звідки взявся конкретний ключ, `/status` не показує.
-3. Додайте `.claude/settings.local.json` у `.gitignore` і перевірте `git status`. Local-файлу там бути не повинно, а `.claude/settings.json` має бути (якщо ще не закомічений).
+3. Додайте рядок `.claude/settings.local.json` у `.gitignore` проєкту, додайте файли в індекс і подивіться статус разом з ігнорованими файлами:
+
+   ```bash
+   git add .claude .gitignore
+   git status --short --ignored
+   ```
+
+   Має бути приблизно так:
+
+   ```
+   A  .claude/settings.json
+   A  .gitignore
+   !! .claude/settings.local.json
+   ```
+
+   `A` означає, що файл піде в коміт, `!!` означає, що git його ігнорує. Якщо `settings.json` чи `.gitignore` уже закомічені, їх у списку не буде, і це нормально. Головне, щоб `settings.local.json` стояв з `!!`. Звичайний `git status` для цього не годиться: ігнорованих файлів він не показує взагалі.
 
 ## Посилання
 
