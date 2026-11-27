@@ -1,2 +1,2 @@
-anthropic>=0.40
+anthropic>=0.40,<1
 python-dotenv>=1.0
