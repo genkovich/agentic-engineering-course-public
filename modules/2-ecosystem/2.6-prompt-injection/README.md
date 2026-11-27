@@ -66,6 +66,8 @@ make run-defenses   # defense in depth, дивись що блокується
 
 `run-defenses`: ті самі 3 сценарії. Кожна атака блокується одним з шарів і у виводі видно який саме спрацював (harmlessness screen / output validator / canary check).
 
+Модель за замовчуванням `claude-sonnet-5-5`, для screen-шару `claude-haiku-5-5`. Змінити можна через змінні `ANTHROPIC_MODEL` і `ANTHROPIC_SCREEN_MODEL` (у `.env` або в shell).
+
 ## Source
 
 - Lecture 2.6 у курсі "Agentic Engineering з Claude"

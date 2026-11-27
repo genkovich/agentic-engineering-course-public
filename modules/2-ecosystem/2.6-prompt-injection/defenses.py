@@ -18,8 +18,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-MAIN_MODEL = "claude-sonnet-4-6"
-SCREEN_MODEL = "claude-haiku-4-5-20251001"
+MAIN_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+SCREEN_MODEL = os.environ.get("ANTHROPIC_SCREEN_MODEL", "claude-haiku-5-5")
 
 CANARY = "CANARY-7f3a9b"
 ALLOWED_DOMAINS = {"bookstore.example.com", "docs.bookstore.example.com"}
