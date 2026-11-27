@@ -19,7 +19,7 @@ Codex, Copilot). Тому 9.6 — **набір валідних шаблонів
 | `AGENTS.md` | Спільні правила рев'ю з пріоритетами P0/P1/P2 | Codex + Copilot (+ Claude) |
 | `.github/copilot-instructions.md` | Кастомні інструкції Copilot | Copilot |
 | `.coderabbit.yaml` | Конфіг CodeRabbit (`profile`, `path_filters`, `path_instructions`, `knowledge_base.learnings`) | CodeRabbit |
-| `CLAUDE.md` | Правила проєкту для Claude (локально + в Action) | Claude |
+| `CLAUDE.md` | Правила проєкту для Claude (локально + в Action) | Claude; Copilot code review на GitHub.com теж бере `CLAUDE.md` з кореня репо як agent instructions (поруч з `AGENTS.md`). Copilot Chat в IDE його не підхоплює: у VS Code з агентних інструкцій лише `AGENTS.md` |
 | `planted-bug/` | Короткий файл з навмисним SQL-injection + опис, щоб відкрити PR під рев'ю | усі рушії |
 
 ## Pre-requisites (одноразовий bootstrap, робить лектор)
