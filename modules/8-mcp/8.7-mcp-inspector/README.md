@@ -30,7 +30,7 @@
 
 ## Pre-requisites
 
-- Node.js 20+ і npm
+- Node.js 22.23+ (або 24.22+) і npm: цього вимагає поточний MCP Inspector
 - `jq` (для контрактних таргетів `smoke` і `contract`)
 
 ## Як запустити

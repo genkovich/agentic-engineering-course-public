@@ -6,7 +6,7 @@
 
 ## Стек
 
-- Node 20+, TypeScript (ESM), `@modelcontextprotocol/sdk`, zod. Збірка tsc -> `dist/`.
+- Node 22.23+ (або 24.22+, цього вимагає поточний MCP Inspector), TypeScript (ESM), `@modelcontextprotocol/sdk`, zod. Збірка tsc -> `dist/`.
 
 ## Конвенції
 

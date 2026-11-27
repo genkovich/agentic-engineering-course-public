@@ -29,7 +29,7 @@
 ## Pre-requisites
 
 - Встановлений Claude Code (`claude` у PATH) - саме він і є сервером
-- Node.js 20+ і `npx` (для MCP Inspector)
+- Node.js 22.23+ (або 24.22+) і `npx`: цього вимагає поточний MCP Inspector
 
 ## Як запустити
 

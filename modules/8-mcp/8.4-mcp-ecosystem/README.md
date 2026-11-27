@@ -39,7 +39,7 @@
 
 ## Pre-requisites
 
-- Node.js 20+ і `npx`
+- Node.js 22.23+ (або 24.22+) і `npx`: цього вимагає поточний MCP Inspector
 - Доступ до мережі
 
 ## Як запустити

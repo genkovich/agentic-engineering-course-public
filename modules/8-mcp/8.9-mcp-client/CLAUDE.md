@@ -5,7 +5,7 @@ tool-use loop з Claude API і поверх `claude mcp serve`.
 
 ## Стек
 
-- Node 20+, TypeScript ESM, tsx (запуск без build-кроку),
+- Node 22.23+ (або 24.22+), TypeScript ESM, tsx (запуск без build-кроку),
   `@modelcontextprotocol/sdk`, `@anthropic-ai/sdk`, dotenv.
 - Тести: vitest проти фікстури `test/fixtures/echo-server.ts` - без
   API-ключа і зовнішніх процесів (`make test`).

@@ -6,7 +6,7 @@ Demo-сервер до лекцій 8.6-8.8 і 8.10-8.11: один TaskStore, т
 
 ## Стек
 
-- Node 20+, TypeScript (ESM, `"type": "module"`), `@modelcontextprotocol/sdk`, zod.
+- Node 22.23+ (або 24.22+, цього вимагає поточний MCP Inspector), TypeScript (ESM, `"type": "module"`), `@modelcontextprotocol/sdk`, zod.
 - Тести: vitest (`make test`). Збірка: tsc → `dist/` (`make build`).
 - Python-дзеркало: `python/` на офіційному `mcp` SDK (FastMCP), оточення через `uv`
   (`make py-install` / `py-run` / `py-test`).

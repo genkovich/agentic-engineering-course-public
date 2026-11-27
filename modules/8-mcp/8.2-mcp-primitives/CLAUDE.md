@@ -6,7 +6,7 @@ prompt). Призначення - інспекція у Inspector, щоб поб
 
 ## Стек
 
-- Node 20+, TypeScript (ESM, `"type": "module"`), `@modelcontextprotocol/sdk`, zod.
+- Node 22.23+ (або 24.22+, цього вимагає поточний MCP Inspector), TypeScript (ESM, `"type": "module"`), `@modelcontextprotocol/sdk`, zod.
 - Збірка tsc -> `dist/` (`make build`). Тестів немає - це інспекційна фікстура.
 
 ## Конвенції
