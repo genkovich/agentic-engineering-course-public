@@ -32,8 +32,8 @@
 Кожен сценарій — окремий кут на те, як поле frontmatter змінює поведінку агента. Повні
 копі-пейст промпти, Pre-state і кадр-висновок — у [`screencast-prompts.md`](./screencast-prompts.md).
 
-- **(a) least-privilege** — `safe-researcher` (`disallowedTools: Write, Edit`) проти `file-writer`
-  (той самий system prompt, але без denylist). Проси обох виправити баг: перший фізично не може
+- **(a) least-privilege** - `safe-researcher` (`tools: Read, Grep, Glob` + `disallowedTools: Write, Edit`) проти `file-writer`
+  (той самий system prompt, але без обмежень інструментів). Проси обох виправити баг: перший фізично не може
   (`git diff` порожній), другий пише. Allowlist/denylist інструментів = blast radius.
 - **(b) spawn restriction (ДВА окремі механізми)** — хто кого може спавнити. Механізм 1:
   `tools: Agent(worker, researcher)` у frontmatter агента (діє, коли він сам — головний потік через

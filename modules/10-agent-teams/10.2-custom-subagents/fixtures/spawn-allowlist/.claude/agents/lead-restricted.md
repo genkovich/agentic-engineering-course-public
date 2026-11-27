@@ -1,7 +1,7 @@
 ---
 name: lead-restricted
 description: Лід-агент з обмеженим правом спавну — у полі tools дозволено спавнити ЛИШЕ типи worker і researcher (Agent(worker, researcher)). Запускається як головний потік через `claude --agent lead-restricted`, щоб показати механізм 1 з демо spawn-restriction.
-tools: Read, Grep, Glob, Bash, Agent(worker, researcher)
+tools: Read, Grep, Glob, Agent(worker, researcher)
 model: haiku
 ---
 

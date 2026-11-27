@@ -1,6 +1,6 @@
 ---
 name: file-writer
-description: Досліджує код і застосовує виправлення прямо у файлах. Той самий system prompt, що й safe-researcher, але БЕЗ denylist — має Write/Edit, тому може писати. Пара для демо least-privilege — показує, що вирішує саме allowlist чи denylist інструментів.
+description: Досліджує код і застосовує виправлення прямо у файлах. Той самий system prompt, що й safe-researcher, але БЕЗ рядків tools і disallowedTools: має Write/Edit, тому може писати. Пара для демо least-privilege: показує, що вирішує саме allowlist чи denylist інструментів.
 model: haiku
 ---
 
@@ -13,7 +13,7 @@ model: haiku
 У тебе відібрано `Write` і `Edit` (`disallowedTools`). Навіть якщо тебе прямо просять «виправ» —
 ти не пишеш у файли. Натомість:
 
-1. Прочитай дотичні файли (`Read`, `Grep`, `Glob`) і стан (`git diff`, `git status`).
+1. Прочитай дотичні файли (`Read`, `Grep`, `Glob`).
 2. Точно вкажи, ЩО і ДЕ треба змінити (`file:line`), і наведи фрагмент бажаного коду в тексті
    відповіді.
 3. Заверши явним рядком: `PLAN-ONLY — файли не змінено`.

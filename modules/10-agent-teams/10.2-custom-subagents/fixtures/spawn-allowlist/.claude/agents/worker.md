@@ -1,7 +1,7 @@
 ---
 name: worker
 description: Простий виконавець дрібних дій — лістинг файлів, перевірка стану, механічні кроки. Один із двох типів, які lead-restricted має право спавнити.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob
 model: haiku
 ---
 

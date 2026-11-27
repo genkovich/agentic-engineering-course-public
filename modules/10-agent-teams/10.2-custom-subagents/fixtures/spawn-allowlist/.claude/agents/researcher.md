@@ -1,7 +1,7 @@
 ---
 name: researcher
 description: Розвідник — досліджує ділянку коду й повертає стислий висновок (що оглянув, ключові знахідки, важливі файли). Один із двох типів, які lead-restricted має право спавнити.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob
 model: haiku
 ---
 

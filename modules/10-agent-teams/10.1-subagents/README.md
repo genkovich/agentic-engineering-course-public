@@ -23,7 +23,7 @@
 | `packages/auth` | `middleware.js`, `session.js`, `__tests__/auth.test.js` | Bearer-middleware + стор сесій із TTL - три файли для fan-out (Скринкаст #1) |
 | `packages/reports` | `summary.js`, `__tests__/summary.flaky.test.js` | дайджест + навмисно flaky-тест (недетермінований вхід) - поверхня «знайди flaky» (Скринкаст #3) |
 
-`.claude/agents/ro-reviewer.md` - read-only рев'юер (`tools: Read, Grep, Glob, Bash`) для voting-скринкаста #4.
+`.claude/agents/ro-reviewer.md` - read-only рев'юер (`tools: Read, Grep, Glob`) для voting-скринкаста #4.
 
 ## Pre-requisites
 

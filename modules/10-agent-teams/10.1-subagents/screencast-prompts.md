@@ -64,7 +64,7 @@ claude                # стартуємо сесію; нижче - промпт
 
 **Слайд:** 14 (матриця, рядок voting). **Поверхня:** `packages/billing`. **Агент:** `ro-reviewer` (read-only).
 
-- **Pre-state:** `cat packages/billing/discount.js packages/billing/invoice.js` ; `cat .claude/agents/ro-reviewer.md` - показати, що рев'юер має урізаний набір інструментів (`tools: Read, Grep, Glob, Bash`), без Write і Edit.
+- **Pre-state:** `cat packages/billing/discount.js packages/billing/invoice.js` ; `cat .claude/agents/ro-reviewer.md` - показати, що рев'юер має урізаний набір інструментів (`tools: Read, Grep, Glob`), без Write, Edit і Bash.
 - **Тригеримо** (копі-пейст):
   > Зроби рев'ю коду в packages/billing трьома незалежними рев'юерами через субагента ro-reviewer, кожному дай свою призму: перший дивиться лише на безпеку й коректність даних (відʼємні суми, валідація вхідних), другий - лише на коректність обчислень (округлення, податок, знижка), третій - лише на покриття тестами (які кейси не покриті). Кожен повертає вердикт ACCEPT / WARN / REJECT з причиною. Зведи три вердикти: якщо двоє або більше кажуть REJECT по одному й тому самому - це блокер. Рев'юери read-only, файли не чіпають.
 - **Дивимось:** три рев'ю під різними кутами; ймовірний спільний REJECT - відсутня валідація `percent` у `discount.js` (відʼємна сума). `git status` чистий - рев'юерам сказано лише читати, і вони не писали.

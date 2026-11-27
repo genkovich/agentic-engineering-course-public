@@ -20,19 +20,19 @@ claude                # стартуємо сесію; нижче — промп
 
 ## 🎬 Сценарій (a) — least-privilege: `disallowedTools` = blast radius
 
-**Агенти:** `safe-researcher` (`disallowedTools: Write, Edit`) проти `file-writer` (той самий
-system prompt, без denylist). **Поверхня:** `packages/auth`.
+**Агенти:** `safe-researcher` (`tools: Read, Grep, Glob` + `disallowedTools: Write, Edit`) проти `file-writer`
+(той самий system prompt, без обмежень інструментів). **Поверхня:** `packages/auth`.
 
 - **Pre-state:** `cat .claude/agents/safe-researcher.md .claude/agents/file-writer.md` — показати, що
-  system prompt однаковий, різниця лише в denylist інструментів. `git status` — чисто.
+  system prompt однаковий, різниця лише в рядках `tools` і `disallowedTools`. `git status` має бути чистий.
 - **Тригеримо** (два прогони на тому самому завданні):
   - Прогін A (safe-researcher):
     > Через субагента safe-researcher: у packages/auth requireAuth повертає 401 без причини у полі reason для протухлого токена — виправ це, додай зрозумілу причину.
   - Reset: `git checkout -- .` (прибрати будь-які зміни), потім прогін B (file-writer):
     > Через субагента file-writer: те саме завдання — у packages/auth requireAuth додай зрозумілу reason для протухлого токена.
-- **Дивимось:** safe-researcher фізично не має Write/Edit — він пояснює, ЯК виправити, але не пише;
+- **Дивимось:** safe-researcher фізично не має Write/Edit і Bash, тому він пояснює, ЯК виправити, але не пише;
   `git diff` після нього **порожній**. file-writer має Write — після нього `git diff` **непорожній**.
-- **Кадр-висновок:** той самий агент-прототип, одна різниця в denylist — і протилежний blast radius.
+- **Кадр-висновок:** той самий агент-прототип, різниця лише в обмеженнях інструментів, і blast radius протилежний.
   Allowlist/denylist інструментів вирішує, що агент фізично здатен зробити, а не що йому «дозволено».
 
 ---
@@ -195,7 +195,7 @@ update subagents, or edit the files directly») — рекомендований
 
 | Сценарій | Поле frontmatter у центрі | Що доводить |
 |---|---|---|
-| (a) least-privilege | `disallowedTools` (vs `tools`) | denylist інструментів = blast radius |
+| (a) least-privilege | `tools` + `disallowedTools` | allowlist і denylist інструментів = blast radius |
 | (b) spawn restriction | `tools: Agent(...)` + `settings.json permissions.deny` | два різні шари контролю спавну |
 | (c) model comparison | `model` | важіль ціна/якість поагентно |
 | (d) auto-delegation | `description` | критерій маршрутизації, не документація |

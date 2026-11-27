@@ -47,8 +47,8 @@ demo-a:
 	@echo "== Сценарій (a) least-privilege — runbook =="
 	@echo "Деталі й копі-пейст промпт: screencast-prompts.md → '🎬 Сценарій (a)'."
 	@echo "Pre-state: cat sandbox/.claude/agents/safe-researcher.md sandbox/.claude/agents/file-writer.md"
-	@echo "Дивимось: safe-researcher (disallowedTools: Write, Edit) фізично не пише — git diff порожній;"
-	@echo "          file-writer (той самий prompt, без denylist) виправляє баг — git diff непорожній."
+	@echo "Дивимось: safe-researcher (tools: Read, Grep, Glob + disallowedTools: Write, Edit) фізично не пише - git diff порожній;"
+	@echo "          file-writer (той самий prompt, без обмежень інструментів) виправляє баг - git diff непорожній."
 
 demo-b:
 	@echo "== Сценарій (b) spawn restriction (ДВА механізми) — runbook =="
