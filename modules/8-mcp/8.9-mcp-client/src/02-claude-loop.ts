@@ -31,7 +31,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { runToolLoop } from "./mcp-bridge.js";
 
 // Sonnet: достатньо розумний для tool use і дешевший за Opus для демо.
-const MODEL = "claude-sonnet-4-6";
+const MODEL = "claude-sonnet-5-5";
 
 const DEFAULT_PROMPT =
   "Додай числа 21 і 21 інструментом add, а потім продублюй результат через echo.";

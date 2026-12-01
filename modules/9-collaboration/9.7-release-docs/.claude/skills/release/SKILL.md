@@ -10,7 +10,7 @@ allowed-tools: Bash(./scripts/next-version.sh), Bash(./scripts/check-docs-drift.
 user-invocable: true
 disable-model-invocation: true
 argument-hint: ''
-model: claude-haiku-4-5
+model: haiku
 effort: medium
 ---
 

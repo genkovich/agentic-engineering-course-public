@@ -33,7 +33,7 @@ defaultTest:
     # ⚠️ Haiku 4.5, НЕ Claude 5: грейдер Promptfoo шле temperature=0,
     # а моделі 5-го покоління цей параметр відхиляють (400).
     provider:
-      id: anthropic:messages:claude-haiku-4-5-20251001
+      id: anthropic:messages:claude-haiku-5-5
       config:
         apiKeyRequired: false
 

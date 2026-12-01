@@ -22,7 +22,7 @@
 #   - `--max-turns` as a production budget guard
 #   - `--output-format json` + `--json-schema` so the structured release
 #     notes are validated against a schema, not parsed from prose
-#   - `--model claude-haiku-4-5` — release notes is a structured rewriting
+#   - `--model haiku` — release notes is a structured rewriting
 #     task (read → transform → write by schema), not a reasoning task.
 #     Haiku handles it for cents on the dollar versus the default
 #     Sonnet/Opus. Override if you want Sonnet.
@@ -146,7 +146,7 @@ SCHEMA='{
 
 RESPONSE="$(claude -p "$PROMPT" \
   --allowed-tools "Bash(git log *)" "Read(docs/**)" "Edit(docs/**)" \
-  --model claude-haiku-4-5 \
+  --model haiku \
   --output-format json \
   --json-schema "$SCHEMA" \
   --max-turns 6)"

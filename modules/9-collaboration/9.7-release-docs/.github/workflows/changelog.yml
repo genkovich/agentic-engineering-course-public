@@ -45,7 +45,7 @@ jobs:
           # same bullets as schema'd JSON. It must not commit or push — a human does.
           claude -p "$(cat .github/prompts/changelog.md)" \
             --allowed-tools "Bash(git log *)" "Read(docs/**)" "Edit(docs/**)" \
-            --model claude-haiku-4-5 \
+            --model haiku \
             --max-turns 6 \
             --output-format json \
             --json-schema "$(cat .github/prompts/changelog.schema.json)" \

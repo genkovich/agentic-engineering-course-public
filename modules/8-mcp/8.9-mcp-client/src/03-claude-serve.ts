@@ -28,7 +28,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { runToolLoop } from "./mcp-bridge.js";
 
-const MODEL = "claude-sonnet-4-6";
+const MODEL = "claude-sonnet-5-5";
 
 // Сценарій демо: Claude має сам здогадатись викликати Read tool
 // сервера, прочитати файл і порахувати рядки.

@@ -20,7 +20,7 @@ from anthropic import Anthropic
 
 EMBEDDING_MODEL = "text-embedding-3-small"  # 1536 dimensions
 EMBEDDING_DIMS = 1536
-CLAUDE_MODEL = "claude-3-haiku-20240307"  # змініть на claude-sonnet-4-6-20250514 якщо доступний
+CLAUDE_MODEL = "claude-haiku-5-5"  # для якіснішої відповіді: claude-sonnet-5-5
 CHUNK_SIZE = 500       # символів
 CHUNK_OVERLAP = 100    # перетин між чанками
 TOP_K = 5              # скільки чанків повертати

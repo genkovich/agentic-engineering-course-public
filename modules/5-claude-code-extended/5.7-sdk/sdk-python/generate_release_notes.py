@@ -287,7 +287,7 @@ async def run_agent() -> tuple[str, dict]:
     options = ClaudeAgentOptions(
         allowed_tools=ALLOWED_TOOLS,
         max_turns=MAX_TURNS,
-        model="claude-haiku-4-5",
+        model="haiku",
     )
 
     raw_result = ""

@@ -14,7 +14,7 @@ prompts:
   - 'Поясни одним реченням українською, що робить ця JS-функція: {{code}}'
 
 providers:
-  - id: anthropic:messages:claude-haiku-4-5-20251001
+  - id: anthropic:messages:claude-haiku-5-5
     config:
       apiKeyRequired: false   # авторизація через локальну сесію Claude Code
 

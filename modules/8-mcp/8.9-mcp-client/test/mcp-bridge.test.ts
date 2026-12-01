@@ -25,7 +25,7 @@ function fakeMessage(
     id: "msg_test",
     type: "message",
     role: "assistant",
-    model: "claude-sonnet-4-6",
+    model: "claude-sonnet-5-5",
     content,
     stop_reason: stopReason,
     stop_sequence: null,
@@ -164,7 +164,7 @@ describe("runToolLoop with a mocked Anthropic client", () => {
     const answer = await runToolLoop({
       anthropic: mockAnthropic,
       mcp: client,
-      model: "claude-sonnet-4-6",
+      model: "claude-sonnet-5-5",
       userMessage: "Передай hello через echo",
       onToolUse: (name) => toolUses.push(name),
     });
@@ -222,7 +222,7 @@ describe("runToolLoop with a mocked Anthropic client", () => {
       runToolLoop({
         anthropic: { messages: { create } },
         mcp: client,
-        model: "claude-sonnet-4-6",
+        model: "claude-sonnet-5-5",
         userMessage: "loop forever",
         maxIterations: 3,
       }),

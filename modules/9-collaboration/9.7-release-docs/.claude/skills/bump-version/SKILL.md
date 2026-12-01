@@ -12,7 +12,7 @@ allowed-tools: Bash(./scripts/next-version.sh), Bash(git log:*), Bash(git tag:*)
 user-invocable: true
 disable-model-invocation: true
 argument-hint: ''
-model: claude-haiku-4-5
+model: haiku
 effort: low
 ---
 

@@ -45,7 +45,7 @@ jobs:
         run: |
           RESPONSE=$(claude -p "$(cat .github/prompts/generate-release-notes.md)" \
             --allowed-tools "Bash(git log *)" "Read(docs/**)" "Edit(docs/**)" \
-            --model claude-haiku-4-5 \
+            --model haiku \
             --max-turns 6 \
             --output-format json \
             --json-schema "$(cat .github/prompts/release-notes.schema.json)")

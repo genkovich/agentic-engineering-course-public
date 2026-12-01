@@ -9,8 +9,8 @@
 ## Що демонструє
 
 - `from claude_agent_sdk import query, ClaudeAgentOptions, AssistantMessage, ResultMessage` — типобезпечні message events
-- `ClaudeAgentOptions(allowed_tools=["Bash(git log *)", "Read(docs/**)", "Edit(docs/**)"], max_turns=6, model="claude-haiku-4-5")` — той самий sandbox що `--allowed-tools` у CLI, **три виміри prefix matching**
-- `model="claude-haiku-4-5"` явно — release-notes pipeline це структурна задача (read → transform → write по schema), Haiku справляється і коштує в рази менше дефолтних Sonnet/Opus. Це Slide 13 practice у production-коді
+- `ClaudeAgentOptions(allowed_tools=["Bash(git log *)", "Read(docs/**)", "Edit(docs/**)"], max_turns=6, model="haiku")` — той самий sandbox що `--allowed-tools` у CLI, **три виміри prefix matching**
+- `model="haiku"` явно — release-notes pipeline це структурна задача (read → transform → write по schema), Haiku справляється і коштує в рази менше дефолтних Sonnet/Opus. Це Slide 13 practice у production-коді
 - `async for message in query(...)` — streaming generator: бачиш агентні turns у real-time, а не блокуюче чекаєш фінал
 - `isinstance(message, AssistantMessage)` vs `isinstance(message, ResultMessage)` — switch без рядкових порівнянь
 - Python-side orchestration навколо виклику: pre-check `git tag`, `subprocess.run(["git", "diff"])`, persistence у `release-artifacts/<timestamp>/`, mock `gh release create`

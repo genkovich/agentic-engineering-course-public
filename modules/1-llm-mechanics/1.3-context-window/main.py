@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-MODEL = "claude-sonnet-4-6"
+MODEL = "claude-sonnet-5-5"
 # Claude 4.x context windows: Haiku 200K, Sonnet 1M, Opus 1M.
 # Claude Code default tier mirrors Haiku (200K) regardless of selected model.
 SONNET_MAX_TOKENS = 1_000_000

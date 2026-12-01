@@ -23,7 +23,7 @@
 #   - `--max-turns` as a production budget guard
 #   - `--output-format json` + `--json-schema` so the structured release
 #     notes are validated against a schema, not parsed from prose
-#   - `--model claude-haiku-4-5` — release notes is a structured rewriting
+#   - `--model haiku` — release notes is a structured rewriting
 #     task; Haiku handles it for cents on the dollar versus Sonnet/Opus
 #
 # Trust model
@@ -170,7 +170,7 @@ $SchemaArg = ConvertTo-NativeArg ($Schema | ConvertFrom-Json | ConvertTo-Json -D
 
 $RawResponse = $Prompt | & claude -p `
     --allowed-tools 'Bash(git log *)' 'Read(docs/**)' 'Edit(docs/**)' `
-    --model claude-haiku-4-5 `
+    --model haiku `
     --output-format json `
     --json-schema $SchemaArg `
     --max-turns 6

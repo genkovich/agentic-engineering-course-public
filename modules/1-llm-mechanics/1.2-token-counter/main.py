@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-MODEL = "claude-sonnet-4-6"
+MODEL = "claude-sonnet-5-5"
 
 # Pricing per million tokens (input / output) for Claude 4.x family.
 # Output is 5x input across all tiers because tokens are generated sequentially
