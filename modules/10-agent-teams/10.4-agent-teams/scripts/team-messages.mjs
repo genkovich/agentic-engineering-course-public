@@ -108,7 +108,7 @@ if (!calls.length) {
 }
 const mark = (r) => (r?.success === true ? "OK  " : r?.success === false ? "FAIL" : "??  ");
 for (const c of calls) {
-  const t = c.ts ? c.ts.slice(11, 19) : "--:--:--";
+  const t = c.ts ? new Date(c.ts).toLocaleTimeString("uk-UA", { hour12: false }) : "--:--:--"; // локальний час
   console.log(`${t}  ${mark(c.result)}  ${c.from} → ${c.to}${c.summary ? `  «${c.summary}»` : ""}`);
   if (c.result && c.result.success !== true) console.log(`           результат: ${c.result.message}`);
   if (opt.full) console.log(`           ${c.message.replace(/\n/g, "\n           ")}`);
