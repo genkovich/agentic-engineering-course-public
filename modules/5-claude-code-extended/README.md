@@ -23,7 +23,7 @@
 | [audit-pytest-file](./5.3-skills-creation/audit-pytest-file) | Паралельний skill (pytest output audit) — другий worked example skill-creation протоколу на іншому домені | 5.3 |
 | [hooks-toolkit](./5.4-hooks) | 13 hooks: 4 production recipes (auto-format, file-protection, secrets-scan, session-context) + observability (tool-trace, subagent lifecycle, prompt transcript) + notifications + MCP allowlist | 5.4 |
 | [plugins](./5.5-plugins) | Plugin walkthrough: `before/` (standalone .claude/), `after/` (універсальний hello-plugin з усіма 4 компонентами), `red-flag/` (intentionally bad для trust audit) | 5.5 |
-| [team-marketplace](./5.6-marketplace) | Team plugin distribution: full marketplace repo з 3 опублікованими плагінами, GitHub Actions, SECURITY policy, release-notes pipeline | 5.6 |
+| [team-marketplace](./5.6-marketplace) | Демо marketplace на 3 плагіни, щоб дивитися файли під час уроку. Для домашки бери [team-marketplace-demo](https://github.com/genkovich/team-marketplace-demo) з CI у корені | 5.6 |
 | [sdk-cli + sdk-python](./5.7-sdk) | Release-notes orchestration: `claude -p` subprocess (sdk-cli) + claude-agent-sdk Python orchestration (sdk-python) — обидва з dual auth і Haiku model pinning | 5.7 |
 
 

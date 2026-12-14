@@ -1,48 +1,17 @@
-# team-marketplace
+# team-marketplace, демо до уроку 5.6
 
-A private Claude Code plugin marketplace for a 50-engineer team. Ships three reference plugins (`deploy-checklist`, `pr-review-rules`, `security-scan`) that standardize how the team deploys services, reviews pull requests, and scans branches for security issues before push. Use this repo as the single source of truth for shared Claude Code automation.
+Тут лежать файли, які ми розбираємо на уроці. Цю теку не треба запускати, і форкати заради неї весь репо курсу теж не треба.
 
-## Subscribe
+## Для домашки
 
-Add this marketplace to your Claude Code instance:
+Склонуй https://github.com/genkovich/team-marketplace-demo, створи свій порожній репо на GitHub і запуш туди. Workflow запуститься сам.
 
-```
-/plugin marketplace add github:your-org/team-marketplace
-```
+**Чому не звідси:** GitHub Actions бачить workflow лише в `.github/workflows/` у корені репозиторію, а тут він лежав би в підтеці.
 
-To pin the marketplace at the project level (so every contributor in this repo gets it automatically), commit `.claude/settings.json` with:
+## Що тут лежить
 
-```json
-{
-  "extraKnownMarketplaces": {
-    "team-marketplace": {
-      "type": "github",
-      "repo": "your-org/team-marketplace"
-    }
-  }
-}
-```
+- `.claude-plugin/marketplace.json`: маніфест, тобто файл зі списком трьох плагінів marketplace
+- `plugins/`: deploy-checklist, pr-review-rules, security-scan
+- `SECURITY.md` і `CHANGELOG.md`: приклади супровідних файлів
 
-## Install a plugin
-
-```
-/plugin install deploy-checklist@team-marketplace
-/plugin install pr-review-rules@team-marketplace
-/plugin install security-scan@team-marketplace
-```
-
-## Update flow
-
-- Maintainers cut a release with `claude plugin release` after merging to `main`.
-- Consumers pull the latest with:
-
-```
-/plugin marketplace update team-marketplace
-```
-
-## Contribute
-
-1. Read [SECURITY.md](./SECURITY.md) before opening a PR — every plugin runs with full user privileges, review accordingly.
-2. Add an entry to [CHANGELOG.md](./CHANGELOG.md) under the next version.
-3. CI validates every plugin on every PR via `.github/workflows/validate-plugins.yml`.
-4. Get the named maintainer-approver of the affected plugin to review.
+CI-workflow і release-пайплайн лежать тільки в team-marketplace-demo (release-пайплайн для домашки не потрібен).
