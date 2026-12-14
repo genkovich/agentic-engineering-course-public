@@ -4,7 +4,7 @@
 # і хуки task-gate.sh / task-log.sh у .claude/. ANTHROPIC_API_KEY для бази не
 # потрібен: живий прогін ведеться інтерактивно в Claude Code.
 
-.PHONY: sandbox reset clean test gate-test cost snap
+.PHONY: sandbox reset clean test gate-test cost snap messages
 
 # Побудувати чисту пісочницю (seed-історія 10.1 + team-prep коміт).
 sandbox:
@@ -58,11 +58,12 @@ gate-test:
 
 # Ціна координації: відповіді моделі, виклики інструментів, output tokens і cache read
 # окремо для ліда і кожного тіммейта чи субагента. За замовчуванням — остання сесія
-# пісочниці. Свій проєкт: make cost DIR=/шлях/до/проєкту; конкретна сесія: SESSION=<id>.
+# пісочниці. Свій проєкт: make cost DIR=/шлях/до/проєкту; конкретна сесія: SESSION=<id>;
+# список сесій проєкту з часом і першим промптом: make cost LIST=1.
 DIR ?= $(CURDIR)/sandbox
 SESSION ?=
 cost:
-	@node scripts/team-cost.mjs --dir "$(DIR)" $(if $(SESSION),--session "$(SESSION)")
+	@node scripts/team-cost.mjs --dir "$(DIR)" $(if $(SESSION),--session "$(SESSION)") $(if $(LIST),--list)
 
 # Знімок списку задач команди під час прогону: копіює найсвіжіший каталог
 # ~/.claude/tasks/<команда>/ (разом із .lock і .highwatermark) у snapshots/<час>-<команда>/
@@ -70,3 +71,8 @@ cost:
 # Конкретний каталог: make snap TEAM=session-XXXXXXXX.
 snap:
 	@bash scripts/snap.sh
+
+# Усі виклики SendMessage сесії: час, OK/FAIL (success з результату), хто → кому, тема.
+# За замовчуванням остання сесія пісочниці; SESSION=<id>, DIR=<проєкт>, FULL=1 — з текстом.
+messages:
+	@node scripts/team-messages.mjs --dir "$(DIR)" $(if $(SESSION),--session "$(SESSION)") $(if $(FULL),--full)

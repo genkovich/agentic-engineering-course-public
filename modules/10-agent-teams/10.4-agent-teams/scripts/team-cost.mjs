@@ -25,14 +25,15 @@ import os from "node:os";
 import path from "node:path";
 
 const args = process.argv.slice(2);
-const opt = { dir: process.cwd(), session: null, json: false, files: [] };
+const opt = { dir: process.cwd(), session: null, json: false, list: false, files: [] };
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === "--dir") opt.dir = args[++i];
   else if (a === "--session") opt.session = args[++i];
   else if (a === "--json") opt.json = true;
+  else if (a === "--list") opt.list = true;
   else if (a === "-h" || a === "--help") {
-    console.log("node scripts/team-cost.mjs [--dir <проєкт>] [--session <id>] [--json] [файли.jsonl ...]");
+    console.log("node scripts/team-cost.mjs [--dir <проєкт>] [--session <id>] [--json] [--list] [файли.jsonl ...]");
     process.exit(0);
   } else opt.files.push(a);
 }
@@ -109,6 +110,34 @@ function measure(file) {
     inputTokens: sum("input_tokens"),
     models: [...models],
   };
+}
+
+function firstPrompt(file) {
+  for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+    let row;
+    try { row = JSON.parse(line); } catch { continue; }
+    if (row.type !== "user" || !row.message) continue;
+    const c = row.message.content;
+    const text = typeof c === "string" ? c : Array.isArray(c) ? c.filter((b) => b.type === "text").map((b) => b.text).join(" ") : "";
+    if (text.trim() && !text.startsWith("<")) return text.replace(/\s+/g, " ").slice(0, 70);
+  }
+  return "";
+}
+
+if (opt.list) {
+  const projectDir = findProjectDir(opt.dir);
+  const sessions = fs.readdirSync(projectDir).filter((f) => f.endsWith(".jsonl"))
+    .map((f) => ({ id: f.slice(0, -6), mtime: fs.statSync(path.join(projectDir, f)).mtimeMs }))
+    .sort((a, b) => b.mtime - a.mtime);
+  console.log(projectDir + "\n");
+  for (const s of sessions) {
+    const subDir = path.join(projectDir, s.id, "subagents");
+    const n = fs.existsSync(subDir) ? fs.readdirSync(subDir).filter((f) => f.endsWith(".jsonl")).length : 0;
+    const when = new Date(s.mtime).toISOString().slice(0, 16).replace("T", " ");
+    console.log(`${s.id}  ${when}  агентів: ${n}  «${firstPrompt(path.join(projectDir, s.id + ".jsonl"))}»`);
+  }
+  console.log("\nПорахувати конкретну: make cost SESSION=<перші символи id> (DIR=... для свого проєкту).");
+  process.exit(0);
 }
 
 let rows = [];
