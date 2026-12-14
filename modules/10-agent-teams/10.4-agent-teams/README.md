@@ -18,7 +18,7 @@ quality gate на `TaskCompleted` і фінал із shutdown.
 | Артефакт | Що робить |
 |---|---|
 | `.claude/settings.json` | env-флаг `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`, реєстрація хуків, permissions.allow для тестів і git |
-| `.claude/hooks/task-gate.sh` | quality gate з епізоду 4 лекції, дослівно: `node --test` зелений → exit 0; червоний → stderr-фідбек + exit 2, задача не закривається |
+| `.claude/hooks/task-gate.sh` | quality gate з епізоду 4 лекції: `node --test` зелений → exit 0; червоний → stderr-фідбек + exit 2, задача не закривається. Кожен вердикт дописує в `.claude/logs/team-events.jsonl` рядок `{"hook_event":"TaskCompleted.gate","verdict":"blocked"\|"passed",…,"task_subject":…}` |
 | `.claude/hooks/task-log.sh` | пасивний інспектор: складає stdin-payload подій `TaskCreated` / `TaskCompleted` / `TeammateIdle` у `.claude/logs/team-events.jsonl` |
 | `packages/reports/__tests__/summary.test.js` | детермінована заміна навмисно flaky-тесту з 10.1 — інакше TaskCompleted-гейт мигав би випадковим червоним |
 | `CLAUDE.md` | етикет монорепа 10.1 + командні правила (file-disjoint володіння, контракти через SendMessage, тести перед закриттям задачі) |
@@ -42,7 +42,8 @@ cd modules/10-agent-teams/10.4-agent-teams
 
 make sandbox     # монореп 10.1 + team-prep коміт (хук, env-флаг, зелений сьют)
 make test        # node --test у пісочниці: ВСІ пакети зелені (flaky нейтралізовано)
-make gate-test   # обидві гілки task-gate.sh ізольовано: exit 0 і exit 2 + stderr
+make gate-test   # обидві гілки task-gate.sh ізольовано: exit 0 / exit 2 + stderr + рядки verdict
+make cost        # після прогону: ціна координації (лід і кожен тіммейт окремо)
 make reset       # clean + sandbox: перебудувати чисто між дублями
 make clean       # прибрати sandbox/
 
@@ -55,9 +56,29 @@ claude           # spawn-промпт зі screencast-prompts.md, епізод 1
 ```bash
 ls -a ~/.claude/tasks/<ім'я-команди>/         # JSON-файли задач, .lock, .highwatermark
 cat ~/.claude/tasks/<ім'я-команди>/3.json     # status / blocks / blockedBy наживо
-cat sandbox/.claude/logs/team-events.jsonl    # payload-и team-хуків
+cat sandbox/.claude/logs/team-events.jsonl    # payload-и team-хуків + verdict гейта
 ls ~/.claude/teams/                           # конфіг команди (зникає після сесії)
 ```
+
+`ls -a` і `cat` знімай одразу після того, як лід склав список, і ще раз посеред роботи
+(чому, див. «Життєвий цикл»). Відмову доводить окремий рядок, який хук `task-gate.sh`
+пише в `team-events.jsonl`: `"verdict":"blocked"` або `"verdict":"passed"`.
+
+## Ціна координації
+
+```bash
+make cost                                     # остання сесія пісочниці
+make cost DIR=/шлях/до/проєкту SESSION=<id>   # свій проєкт, конкретна сесія
+```
+
+`make cost` рахує для останньої сесії демо-проєкту кіта (пісочниці) відповіді моделі,
+виклики інструментів (окремо `SendMessage` і `Task*`, тобто інструменти роботи із
+задачами), output tokens і cache read, окремо для ліда і кожного тіммейта чи субагента.
+Для свого проєкту: `make cost DIR=...`, для конкретної сесії додай `SESSION=<id>`. Ту
+саму задачу проганяють командою і субагентами й порівнюють дві таблиці саме для цієї
+задачі. Перевірено на in-process тіммейтах (режим за замовчуванням); split-pane
+тіммейти працюють окремими процесами, і якщо їхніх транскриптів немає в `subagents/`,
+шляхи до них треба передати скрипту вручну.
 
 ## Мапа скринкастів
 
@@ -70,7 +91,7 @@ Storyboard усіх п'яти епізодів (копі-пейст промпт
 | #2 список задач | 4-5 | shared task list; JSON-файли у `~/.claude/tasks/` |
 | #3 peer-контракт | 6 | `SendMessage`: пошта замість ефіру |
 | #4 хук-гейт | 7 | `TaskCompleted` + exit 2 тримає планку |
-| #5 фінал | 8 | shutdown consent; команда одноразова, список задач — ні |
+| #5 фінал | 8 | shutdown consent; команда одноразова |
 
 ## Чесні нотатки
 
@@ -92,9 +113,15 @@ v2.1.201 (лід Fable 5 + три тіммейти на Sonnet; ~21 хв, чот
   усередині `N.json` + `.lock` + `.highwatermark` (лічильник id); поля
   `id/subject/description/activeForm/owner/status/blocks/blockedBy`. Конфіг команди —
   `~/.claude/teams/{team}/config.json` + `inboxes/*.json` (пошта тіммейтів).
-- **Життєвий цикл підтверджено:** після `/exit` каталог команди зникає, каталог задач
-  лишається. Нюанс: лід під кінець може заархівувати завершені задачі — тоді в каталозі
-  зостаються лише `.lock` і `.highwatermark`.
+- **Життєвий цикл.** Після `/exit` каталог команди `~/.claude/teams/{team-name}/`
+  зникає. На v2.1.201 каталог задач `~/.claude/tasks/{team-name}/` зазвичай лишався,
+  хоча лід під кінець міг заархівувати завершені задачі, а на v2.1.346 завершені
+  `N.json` зникали ще під час сесії, і лишалися тільки `.lock` і `.highwatermark`.
+  Файли задач показують поточний стан, тому знімати їх треба під час роботи.
+- **SendMessage може не дійти.** На v2.1.346 перша спроба впала з `No agent named
+  'stats' is reachable`, лід сам переслав контракт, тести позеленіли, але прямого
+  узгодження між тіммейтами не було. Перевіряй `success: true` і відповідь адресата, а
+  якщо бачиш помилку, дочекайся, поки обидва тіммейти запустяться, і повтори.
 - `blockedBy` стримує самозахоплення (self-claim), а не роботу: явно призначену задачу
   тіммейт може вести й закрити ще до розблокування (у прогоні #3 закрилась раніше #1).
 - `TaskCompleted` може спрацювати кілька разів на ту саму задачу (у прогоні — 12 подій
@@ -118,4 +145,4 @@ v2.1.201 (лід Fable 5 + три тіммейти на Sonnet; ~21 хв, чот
 - Лекція 10.4 Agent Teams (`Module 10 / Lecture 4`).
 - Fixtures = template з [`10.1-subagents`](../10.1-subagents) (seed-історія,
   `Co-Authored-By`), стабілізований під командний гейт. Хук-стиль — 5.4 (stdin-payload,
-  логи в `.claude/logs/`), сам task-gate.sh — дослівно рецепт лекції 10.4.
+  логи в `.claude/logs/`), сам task-gate.sh — рецепт лекції 10.4 плюс рядок із вердиктом у лог.
