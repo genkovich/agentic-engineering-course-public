@@ -108,7 +108,7 @@ Generic-кейси їдуть через готовий провайдер `anth
   `CLAUDE_CODE_ENABLE_TELEMETRY`/`OTEL_*` у провайдера; без них - «No trace
   data available». Кроки у trace маркуються `tool:Bash`, `tool:Read`, ... -
   тож `trajectory:step-count` бере `type: tool`.
-- Модель-суддя для `llm-rubric` - `claude-haiku-4-5-20251001`: грейдер шле
+- Модель-суддя для `llm-rubric` - `claude-haiku-5-5`: грейдер шле
   `temperature: 0`, а моделі 5-го покоління цей параметр відхиляють (400).
 - `trajectory:tool-sequence` (точна послідовність) навмисно не використаний:
   найкрихкіший асерт - агенти регулярно знаходять валідні шляхи, яких автор

@@ -56,7 +56,7 @@ jobs:
           # writes the human-facing comment (which method, which doc row).
           comment="$(claude -p "$(cat .github/prompts/docs-drift.md)" \
             --allowed-tools "Read(src/**)" "Read(docs/**)" \
-            --model claude-haiku-4-5 \
+            --model haiku \
             --max-turns 4)"
           if [[ "$comment" == "NO_DRIFT" || -z "$comment" ]]; then
             echo "::notice::agent reported no drift"

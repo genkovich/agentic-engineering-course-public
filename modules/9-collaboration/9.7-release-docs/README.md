@@ -113,7 +113,7 @@ draft Release).
 
 ## Honest notes
 
-- **Cost.** On this tiny repo with `claude-haiku-4-5` a run is a few cents
+- **Cost.** On this tiny repo with `haiku` a run is a few cents
   (~$0.06–0.10 measured). It scales with repo size and turns; pin a cheap model
   and a `--max-turns` cap as here.
 - **Determinism.** An LLM curating prose is not bit-for-bit reproducible — two

@@ -11,7 +11,7 @@ allowed-tools: Bash(./scripts/check-docs-drift.py), Bash(git log:*), Read(src/**
 user-invocable: true
 disable-model-invocation: true
 argument-hint: ''
-model: claude-haiku-4-5
+model: haiku
 effort: low
 ---
 

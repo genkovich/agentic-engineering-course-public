@@ -52,7 +52,7 @@ tests:
     provider:
       id: anthropic:claude-agent-sdk
       config: &sdk
-        model: claude-sonnet-5
+        model: sonnet
         working_dir: ./workdir-route
         append_allowed_tools: ['Write', 'Edit', 'MultiEdit', 'Bash']
         # acceptEdits, НЕ bypassPermissions: bypass вимикав би deny-правила

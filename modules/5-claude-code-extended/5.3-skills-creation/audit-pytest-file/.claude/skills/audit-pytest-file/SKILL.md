@@ -6,7 +6,7 @@ disable-model-invocation: false
 context: fork
 agent: Explore
 argument-hint: '[file]'
-model: opus-4-7
+model: opus
 effort: xhigh
 ---
 

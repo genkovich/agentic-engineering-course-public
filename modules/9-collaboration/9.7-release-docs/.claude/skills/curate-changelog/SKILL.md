@@ -12,7 +12,7 @@ allowed-tools: Bash(git log:*), Bash(git describe:*), Bash(git tag:*), Read(docs
 user-invocable: true
 disable-model-invocation: true
 argument-hint: ''
-model: claude-haiku-4-5
+model: haiku
 effort: low
 ---
 

@@ -12,7 +12,7 @@
 - `--allowed-tools "Bash(git log *)" "Read(docs/**)" "Edit(docs/**)"` — **три виміри prefix matching** в одному виклику: Bash, Read, Edit (показова security feature зі Slide 8)
 - `--max-turns 6` — production guardrail для агентного loop'у (Slide 13)
 - `--output-format json` + `--json-schema` — structured output валідований проти JSON Schema, не парситься з прози
-- `--model claude-haiku-4-5` явно — release-notes pipeline це структурна задача (read → transform → write по schema), Haiku справляється і коштує в рази менше дефолтних Sonnet/Opus. Це Slide 13 practice у production-коді
+- `--model haiku` явно — release-notes pipeline це структурна задача (read → transform → write по schema), Haiku справляється і коштує в рази менше дефолтних Sonnet/Opus. Це Slide 13 practice у production-коді
 - Trust model: агент редагує `docs/CHANGELOG.md` у working tree як *suggestion*. Скрипт **не** робить commit і **не** push. Reviewer вирішує `git restore`, `git commit` або `git apply` в іншу гілку
 - Винесення промпта у `prompts/generate-release-notes.md` — редагування з підсвіткою синтаксису
 
