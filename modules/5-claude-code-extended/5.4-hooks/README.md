@@ -18,12 +18,12 @@
 ## Структура
 
 ```
-hooks-toolkit/
+5.4-hooks/
 ├── README.md                       — цей файл
 ├── Makefile                        — make analytics / tail-trace / strip-demo / ...
 ├── .gitignore                      — logs + settings.local.json
 ├── .claude/
-│   ├── settings.json               — ВСІ hooks увімкнені, кожен з _slide коментарем
+│   ├── settings.json               — робочі hooks (лише type: command), кожен з _slide коментарем
 │   ├── settings.local.json.example — шаблон env (ANALYTICS_URL, TELEGRAM_*)
 │   └── hooks/
 │       ├── recipe-1-auto-format.sh         (slide 6.1)
@@ -42,26 +42,33 @@ hooks-toolkit/
     ├── analytics-server/    — stdlib http.server :8090
     ├── debug-viewer/        — tail-* обгортки для логів
     ├── secrets-strip-demo/  — input-dirty.json + output-clean.json
+    ├── handler-types/       — приклад п'яти типів handler, Claude Code його не завантажує
     └── trigger-scenarios/   — копі-паст промпти для скринкасту
 ```
 
 ## Pre-requisites
 
 - Claude Code CLI (`claude` у PATH)
+- `bash` і `make` (на свіжій Ubuntu чи у WSL: `sudo apt install make`)
 - Python 3.10+
 - `jq` (опціонально — красивіший tail; без нього просто JSONL рядки)
 - `curl` (для analytics-send / Telegram)
 - Optional: `prettier`, `black`, `gofmt`, `rustfmt` — щоб recipe-1-auto-format мав що викликати
+
+На Windows запускай кіт у WSL або Git Bash, деталі в [WINDOWS.md](../../../WINDOWS.md) у корені репо. Репо має `.gitattributes`, тож `*.sh` і `Makefile` приходять з LF; якщо клонував до цієї правки і бачиш `set: pipefail: invalid option name`, переклонуй.
 
 ## Quickstart — 4 рецепти за 30 секунд
 
 Спочатку — без Claude. Перевір, що всі hook'и здорові:
 
 ```bash
-cd hooks-toolkit
-make test-hooks      # 8 fixtures × 5 hooks → кольорова PASS/FAIL матриця
+# з кореня клону
+cd modules/5-claude-code-extended/5.4-hooks
+make test-hooks      # 8 тест-кейсів через 4 hook-скрипти → список PASS/FAIL
 make recipes-tour    # 4 рецепти з headers Recipe N/4, payload, hook, exit code
 ```
+
+Рядок `mcp-allowlist: denies github  exit=0 (expected 0)` так і має бути: цей hook забороняє виклик через JSON `permissionDecision: "deny"` у stdout, а виходить з кодом 0.
 
 Якщо `make test-hooks` каже `All 8 tests passed.` і `make recipes-tour` — `Tour complete: 4/4 recipes pass.` — значить, скрипти, payload-и, формати — все ок. Можна йти у живу сесію:
 
@@ -84,7 +91,7 @@ Slide 5.5 «Test your hook in isolation» = `make test-hooks`. Slide 6 «4 кл�
 ## Quick start
 
 ```bash
-cd hooks-toolkit
+cd modules/5-claude-code-extended/5.4-hooks
 
 # 1) (опція) налаштуй env для analytics + Telegram
 cp .claude/settings.local.json.example .claude/settings.local.json
@@ -109,8 +116,8 @@ claude
 
 | Slide | Тема | Файли |
 |-------|------|-------|
-| 2 | 6 hook events | `.claude/settings.json` (всі видні в одному файлі) |
-| 3 | 4 типи hooks | секція "4 типи" нижче + `recipe-3-secrets-scan.py` (command/python), `analytics-send.sh` (command/curl) |
+| 2 | 6 hook events | `.claude/settings.json` (тут 8 подій: 6 ключових + SubagentStart і SubagentStop для логів) |
+| 3 | 5 типів handler | секція "Типи handler" нижче + `examples/handler-types/` |
 | 4 | Matchers + if | `.claude/settings.json`: `Edit\|Write`, `Edit\|Write\|MultiEdit`, `mcp__.*__write.*`, `permission_prompt\|idle_prompt`, `compact` |
 | 5 | Exit codes + structured JSON | `recipe-2-protect-files.sh` (exit 2) vs `mcp-allowlist.sh` (exit 0 + JSON `permissionDecision: deny`) |
 | 6.1 | Auto-format | `recipe-1-auto-format.sh` |
@@ -125,14 +132,13 @@ claude
 | extra | Stop hook decision:block | `stop-quality-gate.sh` (вимкнений у settings, увімкнути для демо) |
 | extra | Secrets stripping | `secrets-strip.py` + `examples/secrets-strip-demo/` |
 
-## 4 типи hooks (slide 3)
+## Типи handler (slide 3)
 
-`type` у настройках Claude Code приймає різні значення; цей демо ілюструє два найпоширеніші:
+За документацією (https://code.claude.com/docs/en/hooks, звірено 15.12.2026) `type` буває п'яти видів: `command`, `http`, `mcp_tool`, `prompt`, `agent`. Робочий `.claude/settings.json` кіта використовує лише `command`:
 
-1. **command (shell)** — `recipe-1-auto-format.sh`, `recipe-2-protect-files.sh`, etc.
-2. **command (interpreter)** — `python3 .../recipe-3-secrets-scan.py` (той самий type=command, але запускає Python).
-3. **prompt-based hooks** — у цьому демо не використовуються, але можуть бути додані як `type: "prompt"` (Claude перевіряє через окремий промпт). Див. plugin-dev:hook-development skill.
-4. **HTTP hook** — еквівалент того, що робить `analytics-send.sh` (curl POST). Показуємо як command + curl, бо це найбільш переносний варіант через `$CLAUDE_PROJECT_DIR`.
+1. **command (shell)** — `recipe-1-auto-format.sh`, `recipe-2-protect-files.sh` тощо.
+2. **command (interpreter)** — `python3 .../recipe-3-secrets-scan.py`, той самий `type: "command"`, тільки запускає Python.
+3. **http, mcp_tool, prompt, agent** — показані в `examples/handler-types/handler-types.example.json`. Claude Code цей файл не завантажує, бо `prompt` і `agent` на кожному завершенні викликають модель, а `http` шле дані сесії назовні. Як увімкнути на пробу, читай `examples/handler-types/README.md`. `agent` hooks документація позначає як експериментальні.
 
 ## Workflow для скринкасту
 
@@ -150,10 +156,10 @@ claude
 2. `cat .claude/settings.json | python3 -m json.tool` — валідний JSON.
 3. `make strip-demo` — токени відсутні у виводі.
 4. `python3 examples/analytics-server/server.py &` потім `echo '{"test":1}' | bash .claude/hooks/analytics-send.sh` → у консолі сервера зʼявляється pretty JSON.
-5. `claude` всередині `hooks-toolkit/`, `/hooks` → бачимо:
+5. `claude` всередині `5.4-hooks/`, `/hooks` → бачимо:
    - SessionStart × 1 (recipe-4)
    - UserPromptSubmit × 1 (debug-prompt-transcript)
-   - PreToolUse × 4 (protect-files, secrets-scan, debug-tool-trace, mcp-allowlist)
+   - PreToolUse × 5 (protect-files, secrets-scan, debug-tool-trace, mcp-allowlist, git-policy з `if`)
    - PostToolUse × 3 (auto-format, debug-tool-trace, analytics-send)
    - Stop × 1 (debug-prompt-transcript; stop-quality-gate disabled by default)
    - Notification × 1 (notify-telegram)

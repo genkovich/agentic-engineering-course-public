@@ -7,7 +7,7 @@ help:
 	@echo ""
 	@echo "Quickstart (4 рецепти за 30 секунд):"
 	@echo "  make recipes-tour     — end-to-end прогін 4 рецептів з headers Recipe N/4 (slide 6)"
-	@echo "  make test-hooks       — isolation tests: 8 fixtures × 5 hooks → PASS/FAIL matrix (slide 5.5)"
+	@echo "  make test-hooks       — isolation tests: 8 тест-кейсів через 4 hook-скрипти → список PASS/FAIL (slide 5.5)"
 	@echo "  make pre-commit-demo  — quick-start інструкції для examples/pre-commit-demo/ (slide 7)"
 	@echo ""
 	@echo "Live observability:"

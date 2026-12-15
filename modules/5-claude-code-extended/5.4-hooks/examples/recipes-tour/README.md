@@ -5,7 +5,7 @@ End-to-end walkthrough всіх 4 рецептів з лекції 5.4 у оди
 ## Як запустити
 
 ```bash
-# з hooks-toolkit/
+# з теки 5.4-hooks/
 make recipes-tour
 
 # або напряму
@@ -18,9 +18,9 @@ bash examples/recipes-tour/run-tour.sh
 
 | Крок | Рецепт | Slide | Поведінка | Live trigger |
 |------|--------|-------|-----------|--------------|
-| 1/4 | Auto-format | 6.1 | PostToolUse + matcher `Edit\|Write` — формат за розширенням, exit 0 | [trigger-auto-format.md](../trigger-scenarios/trigger-auto-format.md) |
+| 1/4 | Auto-format | 6.1 | PostToolUse + matcher `Edit\|Write`. У турі файлу на диску немає, тож скрипт нічого не форматує і лише чисто виходить з кодом 0. Форматування видно в живій сесії | [trigger-auto-format.md](../trigger-scenarios/trigger-auto-format.md) |
 | 2/4 | File protection | 6.2 | PreToolUse + exit 2 — блокує `.env` зі stderr `BLOCKED:` | [trigger-protect.md](../trigger-scenarios/trigger-protect.md) |
-| 3/4 | Secrets-scan | 6.3 | PreToolUse + Python — блокує `eval()` зі stderr `SECURITY WARNING` | [trigger-secret-scan.md](../trigger-scenarios/trigger-secret-scan.md) |
+| 3/4 | Secrets-scan | 6.3 | PreToolUse + Python — у турі блокує `eval()` зі stderr `SECURITY WARNING`; ті самі regex ловлять і ключі (`sk-`, `ghp_`, `AKIA` тощо) | [trigger-secret-scan.md](../trigger-scenarios/trigger-secret-scan.md) |
 | 4/4 | Session re-inject | 6.4 | SessionStart matcher=compact — друкує reminders у stdout (=context Claude) | [trigger-session-context.md](../trigger-scenarios/trigger-session-context.md) |
 
 ## Чому ця папка існує
@@ -39,6 +39,6 @@ bash examples/recipes-tour/run-tour.sh
 
 ## Наступний крок після туру
 
-1. **Live live demo** — відкрий `claude` всередині `hooks-toolkit/`, копіпасть промпти з `trigger-*.md` і подивись як той самий рецепт спрацьовує у живій сесії
+1. **Live live demo** — відкрий `claude` всередині `5.4-hooks/`, копіпасть промпти з `trigger-*.md` і подивись як той самий рецепт спрацьовує у живій сесії
 2. **Адаптуй під свій SaaS** — slide 12 (ADAPT-вправа) має 4 варіанти; найшвидший — Variant A (auto-format із case по розширенню) або Variant D (pre-commit gate на CRUD-комітах)
 3. **Розшир `run-tour.sh`** — додай свій recipe-N (custom скрипт) + fixture у `payloads/` і нову `section` функцію виклик; за 5 хвилин маєш живу demo для команди

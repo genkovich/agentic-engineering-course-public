@@ -1,0 +1,59 @@
+{
+  "_comment": "Ілюстрація п'яти типів handler (slide 3). Claude Code цей файл НЕ завантажує: він лежить поза .claude/ і не зветься settings.json. Щоб спробувати тип, перенеси потрібний блок у .claude/settings.local.json і зміни під свій проєкт. Синтаксис звірено з https://code.claude.com/docs/en/hooks (15.12.2026).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "_type": "command з полем if: процес стартує лише на git-командах. if працює тільки на tool-подіях (PreToolUse, PostToolUse тощо); на Stop чи SubagentStop hook з if не запускається взагалі",
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/recipe-5-git-policy.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "_type": "http: POST з JSON події на твій endpoint. Тут це mock receiver з кіта (make analytics, порт 8090). Шли дані сесії лише на сервер, який контролюєш сам",
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8090/events",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "_type": "mcp_tool: виклик tool на підключеному MCP-сервері. my_server і security_scan тут умовні, підстав свої",
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "my_server",
+            "tool": "security_scan",
+            "input": { "file_path": "${tool_input.file_path}" }
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "_type": "prompt: один виклик моделі повертає {\"ok\": true/false}. agent: експериментальний subagent з Read, Grep і Glob, до 50 turns. Обидва на Stop можуть щоразу повертати ok:false і не давати Claude закінчити, тож вмикай свідомо",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Check if all tasks are complete. If not, respond with {\"ok\": false, \"reason\": \"what remains\"}. $ARGUMENTS"
+          },
+          {
+            "type": "agent",
+            "prompt": "Check that every new function in the changed files has a matching test file. Use Read, Grep and Glob. $ARGUMENTS",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

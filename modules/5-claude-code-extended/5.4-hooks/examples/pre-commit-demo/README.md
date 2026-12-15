@@ -22,7 +22,7 @@ pre-commit-demo/
 ## Quick start (happy path → pre-commit пройшов)
 
 ```bash
-cd hooks-toolkit/examples/pre-commit-demo
+cd modules/5-claude-code-extended/5.4-hooks/examples/pre-commit-demo
 
 npm install         # ставить husky/lint-staged/prettier/typescript/vitest
                     # postinstall script (prepare = "husky") активує hook у .git/hooks/

@@ -5,21 +5,21 @@ Slide 5.5 з лекції 5.4: «Test your hook in isolation». Кожен hook 
 ## Як запустити
 
 ```bash
-# з hooks-toolkit/
+# з теки 5.4-hooks/
 make test-hooks
 
 # або напряму
 bash examples/test-isolation/run-isolation-tests.sh
 ```
 
-Очікуваний вивід — кольорова матриця 8 тест-кейсів, всі `PASS`.
+Очікуваний вивід: список із 8 тест-кейсів через 4 hook-скрипти, усі з ✓, і підсумок `All 8 tests passed.` Рядок `mcp-allowlist: denies github (JSON)` показує `exit=0 (expected 0)`, бо цей hook забороняє виклик через JSON `permissionDecision: "deny"` у stdout, а не кодом виходу.
 
 ## Структура
 
 ```
 test-isolation/
 ├── README.md                    — цей файл
-├── run-isolation-tests.sh       — runner: 8 fixtures × 5 хуків, друкує PASS/FAIL
+├── run-isolation-tests.sh       — runner: 8 fixtures через 4 hook-скрипти, друкує PASS/FAIL
 └── payloads/
     ├── protect-env.json         → recipe-2 має блок (exit 2 + stderr "BLOCKED")
     ├── protect-clean.json       → recipe-2 пропускає (exit 0)

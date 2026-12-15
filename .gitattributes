@@ -1,0 +1,4 @@
+# bash-скрипти й Makefile мають бути з LF і на Windows, інакше bash падає з "set: pipefail: invalid option name"
+*.sh text eol=lf
+Makefile text eol=lf
+.husky/* text eol=lf

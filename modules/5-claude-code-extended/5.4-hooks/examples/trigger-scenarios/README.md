@@ -4,7 +4,7 @@
 
 ## Як використати
 
-1. Запусти `claude` всередині `hooks-toolkit/`.
+1. Запусти `claude` всередині `5.4-hooks/`.
 2. У другому терміналі — `make tail-trace` (щоб бачити events live).
 3. Скопіюй вміст одного з `trigger-*.md` у вікно Claude.
 4. Дивись на блок/notification/trace.
@@ -21,7 +21,7 @@
 
 ## Якщо не хочеш живої сесії
 
-- **`make test-hooks`** ([../test-isolation/](../test-isolation/)) — runner проганяє всі 5 хуків через 8 fixtures без Claude. Результат — кольорова PASS/FAIL матриця за 1 секунду
+- **`make test-hooks`** ([../test-isolation/](../test-isolation/)) — runner проганяє 8 fixtures через 4 hook-скрипти без Claude. Результат: список PASS/FAIL і підсумок `All 8 tests passed.` за 1 секунду
 - **`make recipes-tour`** ([../recipes-tour/](../recipes-tour/)) — 4 рецепти за один прогін з headers `Recipe N/4`, payload, hook, stderr/stdout, exit code. Підсумкова таблиця 4/4
 
 Live trigger-сценарії з цієї папки — це наступний крок після того, як isolation passes. Якщо isolation FAIL — спершу полагодь скрипт, не йди у Claude.

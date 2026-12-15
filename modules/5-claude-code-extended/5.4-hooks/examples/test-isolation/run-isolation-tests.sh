@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Slide 5.5 — Test your hook in isolation.
-# Прокидає sample JSON payloads через кожен з 5 хуків і перевіряє exit codes.
-# Друкує кольорову PASS/FAIL матрицю — без живої сесії Claude.
+# Прокидає 8 sample JSON payloads через 4 hook-скрипти (protect-files, secrets-scan,
+# git-policy, mcp-allowlist) і перевіряє exit codes. Друкує список PASS/FAIL без живої сесії Claude.
 #
 # Usage: bash examples/test-isolation/run-isolation-tests.sh
-#        або: make test-hooks (з hooks-toolkit/)
+#        або: make test-hooks (з теки 5.4-hooks/)
 set -uo pipefail
 
 # Resolve project root (works whether called via make or direct path)
@@ -100,7 +100,7 @@ run_case "git-policy: passes ls -la"            "$HOOKS/recipe-5-git-policy.sh" 
 
 # === mcp-allowlist ===
 run_case "mcp-allowlist: passes filesystem"     "$HOOKS/mcp-allowlist.sh"           "$PAYLOADS/mcp-allowed.json"   0 "-"
-run_case "mcp-allowlist: denies github"         "$HOOKS/mcp-allowlist.sh"           "$PAYLOADS/mcp-denied.json"    0 "-"
+run_case "mcp-allowlist: denies github (JSON)"  "$HOOKS/mcp-allowlist.sh"           "$PAYLOADS/mcp-denied.json"    0 "-"
 
 # Print result table
 echo -e "${BOLD}Results:${RESET}"

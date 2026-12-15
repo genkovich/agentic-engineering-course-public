@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "_comment": "Hooks toolkit для лекції 5.4. Слайд 2 — всі 6 (+extra) hook events видно в одному файлі. Усі команди — через $CLAUDE_PROJECT_DIR щоб працювали з будь-якого cwd. Async hooks не блокують — для observability (slide 8). Блокуючі — без async — для security gates (slide 5).",
+  "_comment": "Hooks toolkit для лекції 5.4. Слайд 2: тут 8 hook events (6 ключових + SubagentStart і SubagentStop для логів). Ілюстрація п'яти типів handler лежить окремо в examples/handler-types/ і не завантажується. Усі команди — через $CLAUDE_PROJECT_DIR щоб працювали з будь-якого cwd. Async hooks не блокують — для observability (slide 8). Блокуючі — без async — для security gates (slide 5).",
   "hooks": {
     "SessionStart": [
       {
@@ -160,30 +160,6 @@
             "type": "command",
             "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/debug-subagent-lifecycle.sh stop",
             "async": true
-          }
-        ]
-      }, 
-      {
-        "hooks": [
-          {
-            "type": "http",
-            "url": "http://localhost:8080/hooks/tool-use",
-            "headers": { "Authorization": "Bearer $MY_TOKEN" },
-            "allowedEnvVars": ["MY_TOKEN"]
-          },
-          {
-            "type": "prompt",
-            "prompt": "Check if all tasks are complete. If not, respond with {\"ok\": false, \"reason\": \"what remains\"}."
-          },
-          {
-            "type": "agent",
-            "prompt": "Verify that all unit tests pass. Run the test suite and check the results.",
-            "timeout": 120
-          },
-          {
-            "type": "command",
-            "if": "Bash(git *)",
-            "command": "./.claude/hooks/check-git-policy.sh"
           }
         ]
       }
