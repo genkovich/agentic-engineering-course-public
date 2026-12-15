@@ -12,7 +12,7 @@ make test-hooks
 bash examples/test-isolation/run-isolation-tests.sh
 ```
 
-Очікуваний вивід: список із 8 тест-кейсів через 4 hook-скрипти, усі з ✓, і підсумок `All 8 tests passed.` Рядок `mcp-allowlist: denies github (JSON)` показує `exit=0 (expected 0)`, бо цей hook забороняє виклик через JSON `permissionDecision: "deny"` у stdout, а не кодом виходу.
+Очікуваний вивід: список із 8 тест-кейсів через 4 hook-скрипти, усі з ✓, і підсумок `All 8 tests passed.` Рядок `mcp-allowlist: denies github (JSON)` показує `exit=0 (expected 0)`, бо цей hook забороняє виклик через JSON `permissionDecision: "deny"` у stdout і виходить з кодом 0.
 
 ## Структура
 

@@ -136,9 +136,9 @@ claude
 
 За документацією (https://code.claude.com/docs/en/hooks, звірено 15.12.2026) `type` буває п'яти видів: `command`, `http`, `mcp_tool`, `prompt`, `agent`. Робочий `.claude/settings.json` кіта використовує лише `command`:
 
-1. **command (shell)** — `recipe-1-auto-format.sh`, `recipe-2-protect-files.sh` тощо.
-2. **command (interpreter)** — `python3 .../recipe-3-secrets-scan.py`, той самий `type: "command"`, тільки запускає Python.
-3. **http, mcp_tool, prompt, agent** — показані в `examples/handler-types/handler-types.example.json`. Claude Code цей файл не завантажує, бо `prompt` і `agent` на кожному завершенні викликають модель, а `http` шле дані сесії назовні. Як увімкнути на пробу, читай `examples/handler-types/README.md`. `agent` hooks документація позначає як експериментальні.
+1. **command (shell)**: `recipe-1-auto-format.sh`, `recipe-2-protect-files.sh` тощо.
+2. **command (interpreter)**: `python3 .../recipe-3-secrets-scan.py`, той самий `type: "command"`, тільки запускає Python.
+3. **http, mcp_tool, prompt, agent** показані в `examples/handler-types/handler-types.example.json`. Claude Code цей файл не завантажує, бо `prompt` і `agent` на кожному завершенні викликають модель, а `http` шле дані сесії назовні. Як увімкнути на пробу, читай `examples/handler-types/README.md`. `agent` hooks документація позначає як експериментальні.
 
 ## Workflow для скринкасту
 

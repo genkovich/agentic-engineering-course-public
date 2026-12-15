@@ -20,7 +20,7 @@ bash examples/recipes-tour/run-tour.sh
 |------|--------|-------|-----------|--------------|
 | 1/4 | Auto-format | 6.1 | PostToolUse + matcher `Edit\|Write`. У турі файлу на диску немає, тож скрипт нічого не форматує і лише чисто виходить з кодом 0. Форматування видно в живій сесії | [trigger-auto-format.md](../trigger-scenarios/trigger-auto-format.md) |
 | 2/4 | File protection | 6.2 | PreToolUse + exit 2 — блокує `.env` зі stderr `BLOCKED:` | [trigger-protect.md](../trigger-scenarios/trigger-protect.md) |
-| 3/4 | Secrets-scan | 6.3 | PreToolUse + Python — у турі блокує `eval()` зі stderr `SECURITY WARNING`; ті самі regex ловлять і ключі (`sk-`, `ghp_`, `AKIA` тощо) | [trigger-secret-scan.md](../trigger-scenarios/trigger-secret-scan.md) |
+| 3/4 | Secrets-scan | 6.3 | PreToolUse + Python. У турі блокує `eval()` зі stderr `SECURITY WARNING`; ті самі regex ловлять і ключі (`sk-`, `ghp_`, `AKIA` тощо) | [trigger-secret-scan.md](../trigger-scenarios/trigger-secret-scan.md) |
 | 4/4 | Session re-inject | 6.4 | SessionStart matcher=compact — друкує reminders у stdout (=context Claude) | [trigger-session-context.md](../trigger-scenarios/trigger-session-context.md) |
 
 ## Чому ця папка існує
