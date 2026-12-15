@@ -124,6 +124,19 @@ function firstPrompt(file) {
   return "";
 }
 
+// Час старту сесії (перший timestamp у транскрипті) у локальному часовому поясі, як у make messages.
+function startedAt(file, fallbackMs) {
+  let ts = null;
+  for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+    let row;
+    try { row = JSON.parse(line); } catch { continue; }
+    if (row.timestamp) { ts = row.timestamp; break; }
+  }
+  const d = new Date(ts || fallbackMs);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
 if (opt.list) {
   const projectDir = findProjectDir(opt.dir);
   const sessions = fs.readdirSync(projectDir).filter((f) => f.endsWith(".jsonl"))
@@ -133,7 +146,7 @@ if (opt.list) {
   for (const s of sessions) {
     const subDir = path.join(projectDir, s.id, "subagents");
     const n = fs.existsSync(subDir) ? fs.readdirSync(subDir).filter((f) => f.endsWith(".jsonl")).length : 0;
-    const when = new Date(s.mtime).toISOString().slice(0, 16).replace("T", " ");
+    const when = startedAt(path.join(projectDir, s.id + ".jsonl"), s.mtime);
     console.log(`${s.id}  ${when}  агентів: ${n}  «${firstPrompt(path.join(projectDir, s.id + ".jsonl"))}»`);
   }
   console.log("\nПорахувати конкретну: make cost SESSION=<перші символи id> (DIR=... для свого проєкту).");

@@ -66,7 +66,7 @@ cost:
 	@node scripts/team-cost.mjs --dir "$(DIR)" $(if $(SESSION),--session "$(SESSION)") $(if $(LIST),--list)
 
 # Знімок списку задач команди під час прогону: копіює найсвіжіший каталог
-# ~/.claude/tasks/<команда>/ (разом із .lock і .highwatermark) у snapshots/<час>-<команда>/
+# ~/.claude/tasks/<команда>/ з усім, що в ньому є (N.json, .lock, .highwatermark), у snapshots/<час>-<команда>/
 # і друкує ls -a та cat кожного N.json. Знімки лежать поза sandbox/, make reset їх не стирає.
 # Конкретний каталог: make snap TEAM=session-XXXXXXXX.
 snap:

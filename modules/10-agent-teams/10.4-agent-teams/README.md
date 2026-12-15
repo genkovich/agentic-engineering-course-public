@@ -64,8 +64,8 @@ ls ~/.claude/teams/                           # конфіг команди (з�
 
 `ls -a` і `cat` знімай одразу після того, як лід склав список, і ще раз посеред роботи
 (чому, див. «Життєвий цикл»). Простіше через `make snap`: він бере найсвіжіший каталог у
-`~/.claude/tasks/`, де вже є задачі, копіює його разом із `.lock` і `.highwatermark` у
-`snapshots/<час>-<команда>/` поруч із Makefile і друкує `ls -a` та `cat` кожного `N.json`.
+`~/.claude/tasks/`, де вже є задачі, копіює все, що є в каталозі (`N.json`, `.lock`, а `.highwatermark`,
+якщо він уже з'явився), у `snapshots/<час>-<команда>/` поруч із Makefile і друкує `ls -a` та `cat` кожного `N.json`.
 Знімки лежать поза `sandbox/`, тож `make reset` їх не стирає. Якщо скрипт узяв чужий
 каталог, вкажи свій: `make snap TEAM=session-XXXXXXXX`. Відмову доводить окремий рядок, який хук `task-gate.sh`
 пише в `team-events.jsonl`: `"verdict":"blocked"` або `"verdict":"passed"`.

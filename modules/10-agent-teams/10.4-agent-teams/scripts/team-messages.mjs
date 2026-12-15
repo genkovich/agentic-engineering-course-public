@@ -113,7 +113,9 @@ for (const c of calls) {
   if (c.result && c.result.success !== true) console.log(`           результат: ${c.result.message}`);
   if (opt.full) console.log(`           ${c.message.replace(/\n/g, "\n           ")}`);
 }
-const peer = calls.filter((c) => c.from !== "лід" && !/lead/i.test(c.to));
+// Лист ліду тіммейт адресує як "main" (головна сесія) або як team-lead / ім'я ліда.
+const toLead = (to) => to === "main" || /lead/i.test(to);
+const peer = calls.filter((c) => c.from !== "лід" && !toLead(c.to));
 const peerOk = peer.filter((c) => c.result?.success === true);
 console.log(`\nУсього викликів: ${calls.length}. Між тіммейтами напряму: ${peer.length}, з них дійшло: ${peerOk.length}.`);
 console.log("Для здачі підійде рядок OK між двома тіммейтами і відповідь адресата нижче за часом (make messages FULL=1 покаже текст).");
