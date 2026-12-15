@@ -73,6 +73,7 @@ snap:
 	@bash scripts/snap.sh
 
 # Усі виклики SendMessage сесії: час, OK/FAIL (success з результату), хто → кому, тема.
+# Службові (shutdown_*, plan_approval_*) йдуть з міткою [тип] і в лічильник прямих листів не входять.
 # За замовчуванням остання сесія пісочниці; SESSION=<id>, DIR=<проєкт>, FULL=1 — з текстом.
 messages:
 	@node scripts/team-messages.mjs --dir "$(DIR)" $(if $(SESSION),--session "$(SESSION)") $(if $(FULL),--full)

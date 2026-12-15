@@ -73,7 +73,17 @@ function scan(file, who) {
     if (!Array.isArray(content)) continue;
     for (const b of content) {
       if (b?.type === "tool_use" && b.name === "SendMessage" && !calls.has(b.id)) {
-        calls.set(b.id, { ts: row.timestamp || "", from: who, to: b.input?.to ?? "?", summary: b.input?.summary ?? "", message: b.input?.message ?? "", result: null });
+        const raw = b.input?.message;
+        // Протокольні повідомлення (shutdown_request/response, plan_approval_*, idle_notification)
+        // приходять об'єктом з полем type, а не текстом листа.
+        const proto = raw && typeof raw === "object" ? raw : (typeof b.input?.type === "string" && b.input.type !== "message" ? b.input : null);
+        calls.set(b.id, {
+          ts: row.timestamp || "", from: who, to: b.input?.to ?? b.input?.recipient ?? "?",
+          summary: b.input?.summary ?? "",
+          message: typeof raw === "string" ? raw : JSON.stringify(raw ?? ""),
+          proto: proto ? { type: proto.type ?? "protocol", approve: proto.approve } : null,
+          result: null,
+        });
       }
       if (b?.type === "tool_result" && calls.has(b.tool_use_id) && !calls.get(b.tool_use_id).result) {
         const text = Array.isArray(b.content) ? b.content.map((c) => c.text || "").join("") : String(b.content ?? "");
@@ -107,15 +117,23 @@ if (!calls.length) {
   process.exit(0);
 }
 const mark = (r) => (r?.success === true ? "OK  " : r?.success === false ? "FAIL" : "??  ");
+// Тіммейт, що погодився на розпуск (shutdown_response approve), одразу завершується, і результат
+// SendMessage у транскрипт уже не потрапляє. Це штатно, тому такий рядок позначаємо "--", а не "??".
+const protoLabel = (p) => `[${p.type}${p.approve === true ? ": approve" : p.approve === false ? ": reject" : ""}]`;
 for (const c of calls) {
   const t = c.ts ? new Date(c.ts).toLocaleTimeString("uk-UA", { hour12: false }) : "--:--:--"; // локальний час
-  console.log(`${t}  ${mark(c.result)}  ${c.from} → ${c.to}${c.summary ? `  «${c.summary}»` : ""}`);
-  if (c.result && c.result.success !== true) console.log(`           результат: ${c.result.message}`);
+  const m = c.proto && !c.result ? "--  " : mark(c.result);
+  const topic = c.proto ? `  ${protoLabel(c.proto)}` : c.summary ? `  «${c.summary}»` : "";
+  console.log(`${t}  ${m}  ${c.from} → ${c.to}${topic}`);
+  if (c.proto && !c.result) console.log("           службове: результату немає, тіммейт завершився після відповіді");
+  else if (!c.result) console.log("           результату в транскрипті немає (сесію перервано до відповіді?)");
+  else if (c.result.success !== true) console.log(`           результат: ${c.result.message}`);
   if (opt.full) console.log(`           ${c.message.replace(/\n/g, "\n           ")}`);
 }
 // Лист ліду тіммейт адресує як "main" (головна сесія) або як team-lead / ім'я ліда.
 const toLead = (to) => to === "main" || /lead/i.test(to);
-const peer = calls.filter((c) => c.from !== "лід" && !toLead(c.to));
+const peer = calls.filter((c) => c.from !== "лід" && !c.proto && !toLead(c.to));
+const protoCount = calls.filter((c) => c.proto).length;
 const peerOk = peer.filter((c) => c.result?.success === true);
-console.log(`\nУсього викликів: ${calls.length}. Між тіммейтами напряму: ${peer.length}, з них дійшло: ${peerOk.length}.`);
+console.log(`\nУсього викликів: ${calls.length}${protoCount ? `, з них службових (розпуск, погодження плану тощо): ${protoCount}` : ""}. Між тіммейтами напряму: ${peer.length}, з них дійшло: ${peerOk.length}.`);
 console.log("Для здачі підійде рядок OK між двома тіммейтами і відповідь адресата нижче за часом (make messages FULL=1 покаже текст).");
