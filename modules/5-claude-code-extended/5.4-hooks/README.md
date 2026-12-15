@@ -55,7 +55,7 @@
 - `curl` (для analytics-send / Telegram)
 - Optional: `prettier`, `black`, `gofmt`, `rustfmt` — щоб recipe-1-auto-format мав що викликати
 
-На Windows запускай кіт у WSL або Git Bash, деталі в [WINDOWS.md](../../../WINDOWS.md) у корені репо. Репо має `.gitattributes`, тож `*.sh` і `Makefile` приходять з LF; якщо клонував до цієї правки і бачиш `set: pipefail: invalid option name`, переклонуй.
+На Windows запускай кіт у WSL, деталі в [WINDOWS.md](../../../WINDOWS.md) у корені репо. Репо має `.gitattributes`, тож `*.sh` і `Makefile` приходять з LF; якщо клонував до цієї правки і бачиш `set: pipefail: invalid option name`, переклонуй.
 
 ## Quickstart — 4 рецепти за 30 секунд
 

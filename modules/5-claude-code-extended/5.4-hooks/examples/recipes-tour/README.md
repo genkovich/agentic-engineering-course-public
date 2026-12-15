@@ -39,6 +39,6 @@ bash examples/recipes-tour/run-tour.sh
 
 ## Наступний крок після туру
 
-1. **Live live demo** — відкрий `claude` всередині `5.4-hooks/`, копіпасть промпти з `trigger-*.md` і подивись як той самий рецепт спрацьовує у живій сесії
+1. **Live live demo**: відкрий `claude` всередині `5.4-hooks/`, копіпасть промпти з `trigger-*.md` і подивись як той самий рецепт спрацьовує у живій сесії
 2. **Адаптуй під свій SaaS** — slide 12 (ADAPT-вправа) має 4 варіанти; найшвидший — Variant A (auto-format із case по розширенню) або Variant D (pre-commit gate на CRUD-комітах)
 3. **Розшир `run-tour.sh`** — додай свій recipe-N (custom скрипт) + fixture у `payloads/` і нову `section` функцію виклик; за 5 хвилин маєш живу demo для команди
