@@ -70,7 +70,8 @@
         "~/.ssh",
         "~/.aws",
         "~/.gnupg",
-        "~/.kube/config"
+        "~/.kube/config",
+        "./.env"
       ],
       "allowWrite": [
         "/tmp/build"
@@ -92,7 +93,7 @@
       "allowManagedDomainsOnly": false
     },
     "excludedCommands": [
-      "docker"
+      "docker *"
     ],
     "allowUnsandboxedCommands": true
   },

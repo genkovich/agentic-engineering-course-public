@@ -19,7 +19,7 @@ no-resources:
 # Виклик інструмента Read БЕЗ моделі: вміст serve-demo.txt повертається миттєво,
 # без жодного токена і - головне - без жодного підтвердження.
 read:
-	npx @modelcontextprotocol/inspector --cli claude mcp serve --method tools/call --tool-name Read --tool-arg file_path=$(PWD)/serve-demo.txt
+	npx @modelcontextprotocol/inspector --cli claude mcp serve --method tools/call --tool-name Read --tool-arg "file_path=$(CURDIR)/serve-demo.txt"
 
 clean:
 	@echo "нічого прибирати: ні node_modules, ні dist - сервер це сам claude"

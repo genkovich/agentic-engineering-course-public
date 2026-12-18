@@ -24,5 +24,6 @@ cp "$CHANGES/auth.py" "$SB/src/api/auth.py"
 
 echo ""
 echo "✅ working tree armed in $SB"
-echo "   cd sandbox && git status            # users/orders/auth modified, test_orders new"
+echo "   git status   (inside sandbox/)      # users/orders/auth modified, test_orders new"
 echo "   git add -p src/api/auth.py          # two hunks: expiry skew + log line"
+echo "   claude       (from sandbox/)        # so it picks up the sandbox .claude/ and CLAUDE.md"

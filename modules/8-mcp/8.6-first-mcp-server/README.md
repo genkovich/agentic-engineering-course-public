@@ -40,7 +40,9 @@
 │   ├── seed.ts          кладе демо-задачі у data/tasks.json для deploy-проходу (8.12)
 │   ├── store.ts         логіка сховища, без жодної згадки про MCP
 │   ├── store.test.ts    unit-тести сховища
-│   └── server.test.ts   тести MCP-шару через InMemoryTransport (без stdio і процесів)
+│   ├── server.test.ts   тести MCP-шару через InMemoryTransport (без stdio і процесів)
+│   ├── server-advanced.ts       4 tools поверх того самого createServer (лекція 8.10)
+│   └── server-advanced.test.ts  тести advanced-сервера
 ├── python/              те саме на Python SDK (FastMCP) - дзеркало секції 9 лекції
 │   ├── server.py        FastMCP-шар: ті самі 3 tools + resource + prompt декораторами
 │   ├── store.py         логіка сховища, без жодної згадки про MCP (camelCase для сумісності файлу)
@@ -62,7 +64,7 @@ API-ключі не потрібні: сервер локальний, ніку�
 ```bash
 cd 8.6-first-mcp-server
 
-make test       # npm install + vitest: 17 тестів, store + сервер через InMemoryTransport
+make test       # npm install + vitest: 22 тести, store + сервер через InMemoryTransport + advanced-сервер
 make inspect    # збірка + MCP Inspector у CLI-режимі: tools/list через справжній stdio
 make run        # запустити сервер вручну (чекає JSON-RPC на stdin, Ctrl+C щоб вийти)
 make run-http   # той самий сервер через Streamable HTTP на :3335 (лекція 8.8)
@@ -122,9 +124,12 @@ cp .mcp.json.example /шлях/до/свого/проекту/.mcp.json
 ```
  ✓ src/store.test.ts (8 tests)
  ✓ src/server.test.ts (9 tests)
- Test Files  2 passed (2)
-      Tests  17 passed (17)
+ ✓ src/server-advanced.test.ts (5 tests)
+ Test Files  3 passed (3)
+      Tests  22 passed (22)
 ```
+
+Тести перевіряють, що сервер зберіг три базові tools. Якщо ти додаєш свій tool, вони лишаються зеленими, а сам tool перевір через `make inspect` або окремим тестом.
 
 `make inspect` повертає JSON зі списком трьох tools. Зверни увагу: `priority` і `status` уже не zod-код, а згенерована JSON Schema з `enum` і `default`:
 

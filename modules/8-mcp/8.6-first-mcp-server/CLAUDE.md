@@ -25,7 +25,8 @@ Demo-сервер до лекцій 8.6-8.8 і 8.10-8.11: один TaskStore, т
 
 ## Не робити
 
-- Не змінювати тести `src/*.test.ts` і `python/test_server.py` - якщо тест падає, фіксити код.
+- Не змінювати наявні тести `src/*.test.ts` і `python/test_server.py` - якщо тест падає, фіксити код.
+  Для свого нового tool можна додати окремий файл тестів, наприклад `src/my-tool.test.ts`.
 - Не «лагодити» `server.buggy.ts` - баг там за сценарієм лекції 8.7.
 - Не «виправляти» camelCase-поля у `python/store.py` (`createdAt`/`completedAt`) на
   snake_case - вони навмисні, щоб `data/tasks.json` лишався сумісним з TS-версією.

@@ -66,9 +66,9 @@
 ### Рівень 3: Sandbox (Lecture 3.7)
 
 `sandbox.enabled = true` дає OS-level захист поверх permissions:
-- `filesystem.denyRead`: `~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube/config`. Bash subprocess не прочитає навіть якщо bash дозволений.
+- `filesystem.denyRead`: `~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube/config` і `./.env` (`.env` у корені проєкту). Bash subprocess не прочитає навіть якщо bash дозволений.
 - `network.allowedDomains`: api.anthropic.com, crates.io, static.crates.io, index.crates.io, github.com та інші необхідні. Все поза цим списком блокується.
-- `excludedCommands: ["docker"]` - docker запитується звичайно (інакше Docker socket потребує власного OS-level дозволу).
+- `excludedCommands: ["docker *"]` - docker запитується звичайно (інакше Docker socket потребує власного OS-level дозволу). Зірочка обовʼязкова: запис `["docker"]` ловить лише голу команду `docker`, а `docker ps` чи `docker compose up` лишаються в sandbox і падають.
 
 ### Рівень 4: Devcontainer (Lecture 3.8)
 
