@@ -60,18 +60,21 @@ describe("task-store advanced MCP server", () => {
     ]);
   });
 
-  it("tools/list повертає всі 7 tools (3 базові + 4 advanced)", async () => {
+  it("tools/list містить 3 базові + 4 advanced tools", async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name).sort();
-    expect(names).toEqual([
-      "add_task",
-      "add_task_guided",
-      "complete_task",
-      "export_tasks",
-      "list_tasks",
-      "reprioritize_all",
-      "summarize_tasks",
-    ]);
+    // Перевіряємо лише наявність tools: свій tool у server.ts тест не ламає.
+    expect(names).toEqual(
+      expect.arrayContaining([
+        "add_task",
+        "add_task_guided",
+        "complete_task",
+        "export_tasks",
+        "list_tasks",
+        "reprioritize_all",
+        "summarize_tasks",
+      ]),
+    );
   });
 
   it("summarize_tasks через sampling повертає згенерований підсумок", async () => {

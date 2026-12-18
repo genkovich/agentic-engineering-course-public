@@ -31,11 +31,12 @@ describe("task-store MCP server", () => {
     ]);
   });
 
-  it("tools/list повертає всі три tools зі схемами", async () => {
+  it("tools/list містить три базові tools зі схемами", async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name).sort();
 
-    expect(names).toEqual(["add_task", "complete_task", "list_tasks"]);
+    // Перевіряємо лише наявність базових tools: свій tool у server.ts тест не ламає.
+    expect(names).toEqual(expect.arrayContaining(["add_task", "complete_task", "list_tasks"]));
 
     const addTask = tools.find((tool) => tool.name === "add_task")!;
     // zod-схема конвертована у JSON Schema, видиму клієнту.

@@ -175,11 +175,12 @@ async def connected(store: TaskStore):
         yield client
 
 
-async def test_list_tools_returns_all_three_with_generated_schema():
+async def test_list_tools_includes_base_three_with_generated_schema():
     async with connected(TaskStore()) as client:
         tools = (await client.list_tools()).tools
-        names = sorted(t.name for t in tools)
-        assert names == ["add_task", "complete_task", "list_tasks"]
+        names = {t.name for t in tools}
+        # Перевіряємо лише наявність базових tools: свій tool у server.py тест не ламає.
+        assert {"add_task", "complete_task", "list_tasks"} <= names
 
         add = next(t for t in tools if t.name == "add_task")
         # type hints стали JSON Schema, видимою клієнту.
