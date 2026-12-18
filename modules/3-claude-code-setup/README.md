@@ -99,7 +99,7 @@ Allow адаптується під стек. Deny спільний для вс�
 - **Go бекенд** → `go-chi`.
 - **Rust сервіс** → `rust-axum`.
 
-Якщо твоя мова не у списку, бери `nodejs-typescript` як reference і адаптуй під свій стек: пакетний менеджер у Makefile, allow-команди у `.claude/settings.json`, домени у `init-firewall.sh`.
+Якщо твоя мова не у списку, бери `nodejs-typescript` як reference і адаптуй під свій стек: пакетний менеджер у Makefile, allow-команди у `.claude/settings.json`, домени у `init-firewall.sh` і ті самі домени в `sandbox.network.allowedDomains` у `.claude/settings.json` (`make verify` звіряє ці два списки).
 
 ## Capstone HW (Lecture 3.9)
 

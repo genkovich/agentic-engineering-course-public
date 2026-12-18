@@ -78,6 +78,8 @@
     "network": {
       "allowedDomains": [
         "api.anthropic.com",
+        "claude.ai",
+        "platform.claude.com",
         "statsig.anthropic.com",
         "sentry.io",
         "github.com",
