@@ -12,7 +12,7 @@ PR-in-progress із трьома навмисними дефектами, які
 - Коміти у форматі Conventional Commits: `type(scope): description`
   (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`).
 - Гілки: `feat/<short-name>` або `fix/<short-name>`.
-- Трейлер `Co-Authored-By: Claude <noreply@anthropic.com>` у комітах, які ти робиш.
+- У кінці повідомлення кожного свого коміта додавай рядок `Co-Authored-By: Claude <noreply@anthropic.com>`.
 - Ніколи не комітити `.env`. У репо лишається тільки `.env.example`.
 
 ## Review guidelines

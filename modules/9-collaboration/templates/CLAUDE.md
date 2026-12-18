@@ -8,7 +8,7 @@
 - Назви гілок: `feat/<коротка-назва>` або `fix/<коротка-назва>`.
 - У `main` напряму не пушимо. Робота йде в named-гілці, у `main` код потрапляє
   через Pull request.
-- До своїх комітів додавай трейлер `Co-Authored-By: Claude <noreply@anthropic.com>`.
+- У кінці повідомлення кожного свого коміта додавай рядок `Co-Authored-By: Claude <noreply@anthropic.com>`.
 - `.env` не комітимо ніколи. У репо лишається тільки `.env.example` з плейсхолдерами.
 
 ## Pull requests

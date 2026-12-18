@@ -7,7 +7,7 @@
 ## Git
 - Коміти у форматі Conventional Commits: `type(scope): description`.
 - Гілки: `feat/<short-name>` або `fix/<short-name>`.
-- Трейлер `Co-Authored-By: Claude <noreply@anthropic.com>` у комітах, які ти робиш.
+- У кінці повідомлення кожного свого коміта додавай рядок `Co-Authored-By: Claude <noreply@anthropic.com>`.
 - Ніколи не комітити секрети. У репо — лише `.env.example` з плейсхолдерами.
 
 ## Review guidelines
