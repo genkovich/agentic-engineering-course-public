@@ -16,7 +16,7 @@
    git clone https://github.com/genkovich/agentic-engineering-course.git
    cd agentic-engineering-course/modules/3-claude-code-setup/3.9-starters/go-chi
    ```
-2. Скопіюй `.env.example` у `.env` і заповни (як мінімум `ANTHROPIC_API_KEY`):
+2. Скопіюй `.env.example` у `.env` (з підпискою `ANTHROPIC_API_KEY` залиш порожнім і зайди через `/login`):
    ```bash
    cp .env.example .env
    ```
@@ -24,12 +24,13 @@
    ```bash
    docker compose up --build
    ```
-4. Усередині контейнера запусти всі перевірки:
+4. Усередині контейнера перевір конфіг і firewall:
    ```bash
    make verify
+   make verify-firewall
    ```
 
-Усі перевірки мають пройти: settings.json валідний, sandbox enabled, firewall блокує example.com, api.anthropic.com доступний.
+Обидві команди мають пройти: конфіг валідний, firewall блокує example.com і пропускає github.com.
 
 ## Що всередині
 
@@ -68,7 +69,7 @@
 `sandbox.enabled = true` дає OS-level захист поверх permissions:
 - `filesystem.denyRead`: `~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube/config` і `./.env` (`.env` у корені проєкту). Bash subprocess не прочитає навіть якщо bash дозволений.
 - `network.allowedDomains`: api.anthropic.com, proxy.golang.org, sum.golang.org, github.com та інші необхідні. Все поза цим списком блокується.
-- `excludedCommands: ["docker *"]` - docker запитується звичайно (інакше Docker socket потребує власного OS-level дозволу). Зірочка обовʼязкова: запис `["docker"]` ловить лише голу команду `docker`, а `docker ps` чи `docker compose up` лишаються в sandbox і падають.
+- `excludedCommands: ["docker *"]` - docker запускається поза sandbox. Без зірочки правило ловить лише голу команду `docker`.
 
 ### Рівень 4: Devcontainer (Lecture 3.8)
 
@@ -127,13 +128,13 @@ ALLOWED_DOMAINS=(
 |---|---|
 | `make verify-syntax` | JSON валідний, bash скрипти без syntax errors |
 | `make verify-sandbox` | settings.json має повний deny block і sandbox конфіг |
-| `make verify-firewall` | у devcontainer: example.com timeout, api.anthropic.com OK |
+| `make verify-firewall` | у devcontainer: example.com блокується, github.com проходить |
 | `make test` | unit тести проекту через `go test ./...` |
 | `make build` | docker compose build без помилок |
 
-`make verify` запускає всі що можливо у поточному середовищі. На хості без Docker зробить тільки syntax checks. У devcontainer запустить sandbox і firewall тести.
+`make verify` перевіряє конфіг, а на хості з Docker ще й налаштування sandbox. Firewall перевіряє `make verify-firewall` у devcontainer. Читання `.env` перевір вручну, як нижче.
 
-Live тест з Claude (вручну, потребує API key):
+Live тест з Claude (вручну):
 
 ```bash
 # Створи фейковий .env

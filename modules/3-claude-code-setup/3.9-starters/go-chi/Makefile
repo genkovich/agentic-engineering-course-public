@@ -6,11 +6,11 @@ CLEAN_PATHS := bin
 
 help:
 	@echo "Targets:"
-	@echo "  verify              Запустити всі security перевірки"
+	@echo "  verify              Перевірити конфіг"
 	@echo "  verify-syntax       JSON, bash syntax, devcontainer runArgs, whitelist consistency"
 	@echo "  verify-devcontainer Перевірити devcontainer.json runArgs і postStartCommand"
 	@echo "  verify-whitelist    Перевірити консистентність sandbox і init-firewall whitelists"
-	@echo "  verify-sandbox      Перевірити що sandbox блокує cat .env (потребує Docker)"
+	@echo "  verify-sandbox      Перевірити deny-правила і sandbox у settings.json"
 	@echo "  verify-firewall     Перевірити firewall у devcontainer (тільки всередині контейнера)"
 	@echo "  test                Запустити unit тести через go test ./..."
 	@echo "  build               Зібрати Docker image"

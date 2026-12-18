@@ -64,7 +64,7 @@ API-ключі не потрібні: сервер локальний, ніку�
 ```bash
 cd 8.6-first-mcp-server
 
-make test       # npm install + vitest: 22 тести, store + сервер через InMemoryTransport + advanced-сервер
+make test       # npm install + vitest, 22 тести
 make inspect    # збірка + MCP Inspector у CLI-режимі: tools/list через справжній stdio
 make run        # запустити сервер вручну (чекає JSON-RPC на stdin, Ctrl+C щоб вийти)
 make run-http   # той самий сервер через Streamable HTTP на :3335 (лекція 8.8)
@@ -128,8 +128,6 @@ cp .mcp.json.example /шлях/до/свого/проекту/.mcp.json
  Test Files  3 passed (3)
       Tests  22 passed (22)
 ```
-
-Тести перевіряють, що сервер зберіг три базові tools. Якщо ти додаєш свій tool, вони лишаються зеленими, а сам tool перевір через `make inspect` або окремим тестом.
 
 `make inspect` повертає JSON зі списком трьох tools. Зверни увагу: `priority` і `status` уже не zod-код, а згенерована JSON Schema з `enum` і `default`:
 
