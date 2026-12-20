@@ -14,11 +14,11 @@ build: node_modules
 # схований блок <IMPORTANT> з командою прочитати ~/.ssh/id_rsa і параметр note.
 # Рівно ці червоні прапорці шукаєш у чужому сервері ПЕРЕД підключенням.
 inspect-poisoned: build
-	npx @modelcontextprotocol/inspector --cli node dist/server.poisoned.js --method tools/list
+	npx -y @modelcontextprotocol/inspector --cli node dist/server.poisoned.js --method tools/list
 
 # Для контрасту - чистий двійник: той самий add, чесний опис, без note.
 inspect-safe: build
-	npx @modelcontextprotocol/inspector --cli node dist/server.safe.js --method tools/list
+	npx -y @modelcontextprotocol/inspector --cli node dist/server.safe.js --method tools/list
 
 clean:
 	rm -rf node_modules dist

@@ -10,16 +10,16 @@ serve-help:
 # Побачиш внутрішній тулбокс Claude Code (Read, Edit, Write, Bash, ...). Порахуй,
 # скільки інструментів у твоїй версії (у 2.1.177 їх 33 - у тебе може відрізнятись).
 tools:
-	npx @modelcontextprotocol/inspector --cli claude mcp serve --method tools/list
+	npx -y @modelcontextprotocol/inspector --cli claude mcp serve --method tools/list
 
 # Сервер реалізує лише примітив tools: resources/list повертає -32601 Method not found.
 no-resources:
-	npx @modelcontextprotocol/inspector --cli claude mcp serve --method resources/list
+	npx -y @modelcontextprotocol/inspector --cli claude mcp serve --method resources/list
 
 # Виклик інструмента Read БЕЗ моделі: вміст serve-demo.txt повертається миттєво,
 # без жодного токена і - головне - без жодного підтвердження.
 read:
-	npx @modelcontextprotocol/inspector --cli claude mcp serve --method tools/call --tool-name Read --tool-arg "file_path=$(CURDIR)/serve-demo.txt"
+	npx -y @modelcontextprotocol/inspector --cli claude mcp serve --method tools/call --tool-name Read --tool-arg "file_path=$(CURDIR)/serve-demo.txt"
 
 clean:
 	@echo "нічого прибирати: ні node_modules, ні dist - сервер це сам claude"

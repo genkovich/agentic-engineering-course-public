@@ -31,13 +31,13 @@ test: node_modules
 
 # Смок-тест через MCP Inspector у CLI-режимі: список tools без UI.
 inspect: build
-	npx @modelcontextprotocol/inspector --cli node dist/server.js --method tools/list
+	npx -y @modelcontextprotocol/inspector --cli node dist/server.js --method tools/list
 
 # Для лекції 8.7: викликаємо complete_task з фейковим id на зламаному сервері.
 # Очікувана ПРАВИЛЬНА поведінка: isError + пояснення.
 # Фактична: success: true. Це і є баг, який шукаємо Inspector-ом.
 inspect-buggy: build
-	npx @modelcontextprotocol/inspector --cli node dist/server.buggy.js \
+	npx -y @modelcontextprotocol/inspector --cli node dist/server.buggy.js \
 		--method tools/call --tool-name complete_task --tool-arg id=task-999
 
 # Лекція 8.10: розширений сервер - 7 tools поверх task-store (src/server-advanced.ts).
@@ -50,7 +50,7 @@ run-advanced: build
 # CLI на цьому сервері вміє лише tools/list - відповісти на sampling/elicit
 # (вкладка Sampling, форма Elicitation, конфіг Roots) можна тільки у UI.
 inspect-advanced: build
-	npx @modelcontextprotocol/inspector node dist/server-advanced.js
+	npx -y @modelcontextprotocol/inspector node dist/server-advanced.js
 
 # ─── Python-дзеркало (python/, лекція 8.6 секція 9) ───
 # Той самий task-store на офіційному Python SDK (FastMCP). Той самий домен,

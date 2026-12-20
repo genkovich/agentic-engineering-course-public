@@ -13,15 +13,15 @@ build: node_modules
 
 # Примітив 1 - TOOLS (model-controlled): список інструментів, які модель викликає сама.
 inspect: build
-	npx @modelcontextprotocol/inspector --cli node dist/server.js --method tools/list
+	npx -y @modelcontextprotocol/inspector --cli node dist/server.js --method tools/list
 
 # Примітив 2 - RESOURCES (app-controlled): дані за URI, які читає додаток.
 inspect-resources: build
-	npx @modelcontextprotocol/inspector --cli node dist/server.js --method resources/list
+	npx -y @modelcontextprotocol/inspector --cli node dist/server.js --method resources/list
 
 # Примітив 3 - PROMPTS (user-controlled): шаблони, які запускає людина.
 inspect-prompts: build
-	npx @modelcontextprotocol/inspector --cli node dist/server.js --method prompts/list
+	npx -y @modelcontextprotocol/inspector --cli node dist/server.js --method prompts/list
 
 clean:
 	rm -rf node_modules dist
