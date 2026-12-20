@@ -1,17 +1,16 @@
 # Demo 9.4 — Pull Requests. Builds a throwaway sandbox git repo with a seed
-# history and, when GH_DEMO_REPO is set, a real `origin` on GitHub, so the
-# lecture screencasts have a live repo to open PRs against. Nothing here needs
-# ANTHROPIC_API_KEY: the demo is driven interactively through Claude Code, not
-# an API script.
+# history and a real `origin` on GitHub, so the lecture screencasts have a live
+# repo to open PRs against. Nothing here needs ANTHROPIC_API_KEY: the demo is
+# driven interactively through Claude Code, not an API script.
 #
-# GH_DEMO_REPO has no default. Without it every target is fully local: no push,
-# no `gh` call. To wire a remote, pass YOUR OWN throwaway repo (needs
-# `gh auth login`, see README; `main` there gets force-pushed):
-#   GH_DEMO_REPO=your-login/your-repo make sandbox
+# The repo is created for you: with `gh auth login` done, the first `make
+# sandbox` creates the public repo <your-login>/pr-demo-9-4 and every later run
+# reuses it (`main` there gets force-pushed). Without gh login every target is
+# fully local. To record into another repo: GH_DEMO_REPO=owner/repo make sandbox
 
 .PHONY: sandbox rules perms reset clean cleanup-prs test
 
-# SC#1 — base repo + feat/token-refresh (pushed + demo issue with GH_DEMO_REPO); no PR rules yet.
+# SC#1 — base repo + feat/token-refresh (pushed + demo issue); no PR rules yet.
 sandbox:
 	bash setup.sh sandbox
 
@@ -31,7 +30,7 @@ reset: clean sandbox
 clean:
 	rm -rf sandbox
 
-# Close demo PRs + delete remote demo branches in GH_DEMO_REPO (no-op without it).
+# Close demo PRs + delete remote demo branches in the demo repo (no-op without one).
 cleanup-prs:
 	bash cleanup.sh
 

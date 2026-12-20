@@ -3,14 +3,23 @@
 # whose head is one of THIS demo's branches and delete those remote branches.
 # Touches ONLY the branches this demo owns (feat/token-refresh, feat/rate-limit);
 # unrelated branches/PRs (e.g. claude/*) are left untouched. Safe to re-run.
+# The repo is picked like in setup.sh: GH_DEMO_REPO if set, else
+# <your-login>/pr-demo-9-4 when `gh` is logged in. This script never creates it.
 set -e
 
+if [ -z "${GH_DEMO_REPO+x}" ]; then
+  LOGIN="$(gh api user --jq .login 2>/dev/null || true)"
+  if [ -n "$LOGIN" ]; then GH_DEMO_REPO="$LOGIN/pr-demo-9-4"; fi
+fi
 GH_DEMO_REPO="${GH_DEMO_REPO:-}"
 DEMO_BRANCHES=("feat/token-refresh" "feat/rate-limit")
 
 if [ -z "$GH_DEMO_REPO" ]; then
-  echo "GH_DEMO_REPO is not set: local-only mode, nothing remote to clean."
-  echo "   To clean your own demo repo: GH_DEMO_REPO=your-login/your-repo make cleanup-prs"
+  echo "No demo repo (gh is not logged in, or GH_DEMO_REPO is empty): nothing remote to clean."
+  exit 0
+fi
+if ! gh repo view "$GH_DEMO_REPO" >/dev/null 2>&1; then
+  echo "$GH_DEMO_REPO does not exist yet: nothing remote to clean."
   exit 0
 fi
 

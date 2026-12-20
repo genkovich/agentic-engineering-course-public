@@ -14,16 +14,16 @@ access-токена) із власною git-історією. На цьому �
 **локально детермінований seed** (історія, гілки, код, конфіги) **+ реальний
 `origin` на GitHub** + cleanup-скрипт для повторюваності між дублями.
 
-За замовчуванням усе будується **локально**: без змінної `GH_DEMO_REPO` скрипт
-нічого не пушить і не викликає `gh`. Щоб відкривати справжні PR, передай свій
-репозиторій: `GH_DEMO_REPO=твій-логін/твій-repo make sandbox` (див. bootstrap
-нижче).
+Репозиторій кіт створює сам. Якщо `gh` залогінений, перший `make sandbox`
+створює на твоєму GitHub публічний репо `pr-demo-9-4` (публічний, щоб куратор
+відкрив посилання на твій PR), а наступні запуски беруть той самий репо. Без
+`gh auth login` усе будується локально: нічого не пушиться, PR відкрити нікуди.
 
 Демо тримає три стартові стани — по одному на скринкаст, кожен `make` чисто
 перебудовує `sandbox/`:
 
-- `make sandbox` — базовий repo + гілка `feat/token-refresh` (з `GH_DEMO_REPO`
-  ще й запушена, плюс demo issue). `CLAUDE.md` **без** секції PR, **без**
+- `make sandbox` — базовий repo + гілка `feat/token-refresh` (запушена, плюс
+  demo issue). `CLAUDE.md` **без** секції PR, **без**
   PR-template, дефолтні permissions. Стан для **SC#1** (diff → summarize → create → enhance →
   session-link).
 - `make rules` — `sandbox` + `.github/pull_request_template.md` + секція
@@ -43,22 +43,26 @@ ANTHROPIC_API_KEY не потрібен: демо керується інтер�
 - Python 3.10+ (тільки stdlib, без pip-залежностей).
 - git.
 - [`gh`](https://cli.github.com/) — GitHub CLI, залогінений (`gh auth login`).
-  Потрібен для пушу гілок, demo-issue і самих PR, тобто коли задано
-  `GH_DEMO_REPO`. Локальний seed (`make sandbox` без змінної) будується і без
-  `gh`.
+  Потрібен, щоб створити репо, запушити гілки, завести demo-issue і відкрити PR.
+  Без нього кіт збирає лише локальний seed.
+- SSH-доступ до GitHub: кіт пушить через `git@github.com:...`. Під час
+  `gh auth login` обери SSH і дай `gh` завантажити ключ.
 
-## Одноразовий GitHub-bootstrap (потрібен лише для справжніх PR)
+## GitHub-репозиторій
 
-1. `gh auth login` — scope `repo` (HTTPS або SSH, як зручно).
-2. Створи **власне** порожнє репо під це демо (приватне чи публічне) і передавай
-   його через змінну: `GH_DEMO_REPO=твій-логін/твій-repo make sandbox`. Дефолту
-   в змінної немає: без неї скрипт працює лише локально. Бери окреме репо, де
-   нічого не шкода: `setup.sh` робить force-push у `main` і в demo-гілки, а
-   `cleanup.sh` закриває demo-PR і видаляє ці гілки.
+1. `gh auth login` — scope `repo`, протокол SSH.
+2. `make sandbox`. Якщо репо `<твій-логін>/pr-demo-9-4` ще немає, кіт створить
+   його публічним, а далі перевикористовує. Цей репо тільки для демо:
+   `setup.sh` робить force-push у `main` і в demo-гілки, а `cleanup.sh`
+   закриває demo-PR і видаляє ці гілки. Коли закінчиш, репо можна видалити:
+   `gh repo delete <твій-логін>/pr-demo-9-4` (потрібен scope `delete_repo`)
+   або в Settings репозиторію.
+   - Інший репо, наприклад для запису лекції: `GH_DEMO_REPO=owner/repo make sandbox`.
+   - Лише локально, навіть із залогіненим `gh`: `GH_DEMO_REPO= make sandbox`.
 3. (Опційно, для SC#3 step 3) Увімкнути branch protection на `main`
    (Settings → Branches → require a pull request before merging). У SC#3 це
    згадується лише голосом — але мати ввімкненим бажано для чесності демо.
-   ⚠️ `setup.sh` при кожному запуску з `GH_DEMO_REPO` робить
+   ⚠️ `setup.sh` при кожному запуску з репозиторієм робить
    `git push --force origin main`, тому захищена `main` зупинить будь-яку
    перебудову (`make sandbox`/`rules`/`perms`/`reset`). Вмикай protection після
    того, як зібрав потрібний режим, і вимикай перед наступною перебудовою
@@ -69,19 +73,23 @@ ANTHROPIC_API_KEY не потрібен: демо керується інтер�
 ```bash
 cd modules/9-collaboration/9.4-pull-requests
 
-# без GH_DEMO_REPO все нижче працює локально: без пушу, без gh
+# з gh auth login кожна ціль пушить у <твій-логін>/pr-demo-9-4 (без логіну - локально)
 make sandbox       # SC#1: base + feat/token-refresh (no PR rules)
 make rules         # SC#2: + PR template + CLAUDE.md PR section + feat/rate-limit
 make perms         # SC#3: + .claude/settings.json (allow create / ask merge)
 
 make reset         # clean + sandbox: перебудувати чисто між дублями
 make clean         # прибрати локальний sandbox/
-make cleanup-prs   # закрити demo-PR + видалити віддалені demo-гілки (потрібен GH_DEMO_REPO)
+make cleanup-prs   # закрити demo-PR + видалити віддалені demo-гілки
 make test          # тести токена в sandbox (зелені на кожній гілці)
 
-# зі своїм репозиторієм: пуш гілок + demo issue, далі можна відкривати PR
-GH_DEMO_REPO=твій-логін/твій-repo make sandbox
+# запис лекції в інший репо
+GH_DEMO_REPO=owner/repo make sandbox
 ```
+
+Цілі `make` запускай із теки кіта, не з `sandbox/`: там Makefile немає. Кожна
+ціль перебудовує `sandbox/` і закриває відкриті demo-PR, тож після `make rules`
+PR із `make sandbox` уже закритий.
 
 ## Мапа скринкастів
 
@@ -94,8 +102,8 @@ GH_DEMO_REPO=твій-логін/твій-repo make sandbox
 ## Recording runbook
 
 1. `make <режим>` під відповідний скринкаст (див. мапу). Кожен режим чисто
-   перебудовує `sandbox/`, а з `GH_DEMO_REPO` ще й оновлює віддалені `main` і
-   demo-гілки. Для запису PR змінна обов'язкова.
+   перебудовує `sandbox/` і оновлює віддалені `main` і demo-гілки. Для запису
+   в окремий репо передай `GH_DEMO_REPO=owner/repo`.
 2. `cd sandbox` і запускай `claude` уже з кореня пісочниці, щоб агент брав
    `CLAUDE.md` (і `.claude/` у режимах rules/perms) саме звідти.
 3. **Номер issue.** GitHub нумерує issue послідовно — гарантувати саме `#214`

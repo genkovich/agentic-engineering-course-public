@@ -2,23 +2,25 @@
 # setup.sh [sandbox|rules|perms] — build sandbox/ for the 9.4 Pull Requests
 # screencasts. Unlike 6.8 and 9.2-9.3, `gh pr create` talks to the real GitHub API, so
 # a fully-local fixture is impossible. The fixture here is a deterministic local
-# SEED (history, branches, code, configs) PLUS, when GH_DEMO_REPO is set, a real
-# `origin` on GitHub.
+# SEED (history, branches, code, configs) PLUS a real `origin` on GitHub.
 #
 # Modes — one start state per screencast (each wipes sandbox/ and rebuilds):
-#   sandbox  base repo + feat/token-refresh (pushed, with a demo issue, when
-#            GH_DEMO_REPO is set); CLAUDE.md has
+#   sandbox  base repo + feat/token-refresh (pushed, with a demo issue);
+#            CLAUDE.md has
 #            NO PR section, no PR template, default permissions  -> SC#1
 #   rules    base + .github/pull_request_template.md + `## Pull requests` in
 #            CLAUDE.md + fix-issue skill + a 2nd branch feat/rate-limit -> SC#2
 #   perms    base + .claude/settings.json (allow gh pr create / ask gh pr merge) -> SC#3
 #
-# Remote: GH_DEMO_REPO has NO default. Unset or empty = a fully local build:
-# sandbox/ is created, nothing is pushed, `gh` is never called. To wire a real
-# origin, point it at YOUR OWN throwaway repo:
-#   GH_DEMO_REPO=your-login/your-repo make sandbox
-# Use a repo made for this demo only: the script force-pushes `main` and the
-# demo branches there. Re-runnable: cleans the remote demo branches/PRs first,
+# Remote, in this order:
+#   1. GH_DEMO_REPO=owner/repo  an explicit repo (used to record the lecture).
+#   2. `gh` is logged in        <your-login>/pr-demo-9-4: created as a PUBLIC
+#                               repo on the first run (curators open the PR
+#                               link), reused on every later run.
+#   3. otherwise                a fully local build, nothing is pushed.
+#   GH_DEMO_REPO= (set but empty) forces the local build even with `gh`.
+# The script force-pushes `main` and the demo branches there, so the repo is
+# for this demo only. Re-runnable: cleans the remote demo branches/PRs first,
 # then force-pushes a fresh seed.
 set -e
 
@@ -31,7 +33,18 @@ esac
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TEMPLATE="$ROOT/template"
 SB="$ROOT/sandbox"
+AUTO_REPO=""
+if [ -z "${GH_DEMO_REPO+x}" ]; then
+  # `gh api user` fails without gh or without a login: then LOGIN stays empty.
+  LOGIN="$(gh api user --jq .login 2>/dev/null || true)"
+  if [ -n "$LOGIN" ]; then
+    GH_DEMO_REPO="$LOGIN/pr-demo-9-4"
+    AUTO_REPO=1
+  fi
+fi
 GH_DEMO_REPO="${GH_DEMO_REPO:-}"
+
+fail() { echo "" >&2; echo "❌ $*" >&2; exit 1; }
 
 rm -rf "$SB"
 mkdir -p "$SB"
@@ -236,16 +249,25 @@ fi
 # Working-tree-only secret (git-ignored), parallel to 6.8's secret-guard prop.
 printf 'API_KEY=sk-demo-not-a-real-key\n' > .env
 
-# ── 5. remote wiring on GitHub (skipped when GH_DEMO_REPO is unset/empty) ───
+# ── 5. remote wiring on GitHub (skipped when there is no repo, see header) ──
 if [ -n "$GH_DEMO_REPO" ]; then
   echo ""
+  if [ -n "$AUTO_REPO" ] && ! gh repo view "$GH_DEMO_REPO" >/dev/null 2>&1; then
+    echo "→ creating public GitHub repo $GH_DEMO_REPO (once; later runs reuse it)…"
+    gh repo create "$GH_DEMO_REPO" --public \
+      --description "Throwaway repo for the 9.4 Pull Requests demo kit (make sandbox)" >/dev/null \
+      || fail "could not create $GH_DEMO_REPO. Check: gh auth status (needs the repo scope)."
+  fi
   echo "→ wiring origin to git@github.com:$GH_DEMO_REPO and pushing seed…"
   GH_DEMO_REPO="$GH_DEMO_REPO" bash "$ROOT/cleanup.sh" || true
   git remote remove origin 2>/dev/null || true
   git remote add origin "git@github.com:$GH_DEMO_REPO"
-  git push -q --force origin main
-  git push -q --force origin feat/token-refresh
-  [ "$MODE" = "rules" ] && git push -q --force origin feat/rate-limit
+  PUSH_HINT="push to git@github.com:$GH_DEMO_REPO failed. The kit pushes over SSH: run gh auth login, pick SSH and let gh upload your key (or add your SSH key on GitHub)."
+  git push -q --force origin main || fail "$PUSH_HINT"
+  git push -q --force origin feat/token-refresh || fail "$PUSH_HINT"
+  if [ "$MODE" = "rules" ]; then
+    git push -q --force origin feat/rate-limit || fail "$PUSH_HINT"
+  fi
   git remote set-head origin main >/dev/null 2>&1 || true
 
   # Ensure a demo issue exists (theme: token refresh). Re-used across takes.
@@ -258,12 +280,13 @@ if [ -n "$GH_DEMO_REPO" ]; then
             2>/dev/null || true)"
     ISSUE="${URL##*/}"
   fi
+  echo "   repo: https://github.com/$GH_DEMO_REPO"
   echo "   demo issue: #${ISSUE:-?}  (slides/voice use #214 illustratively — substitute the real number on camera)"
+  [ -n "$ISSUE" ] || echo "   ⚠ could not find or create the demo issue: check that Issues are enabled in the repo settings."
 else
   echo ""
-  echo "GH_DEMO_REPO is not set: local-only build, no remote wiring (no push, no issue)."
-  echo "   To open real PRs, use your own throwaway GitHub repo:"
-  echo "   GH_DEMO_REPO=your-login/your-repo make $MODE"
+  echo "Local-only build (gh is not logged in, or GH_DEMO_REPO is empty): nothing pushed, no issue, no PRs."
+  echo "   To open real PRs: gh auth login, then make $MODE again."
 fi
 
 echo ""
