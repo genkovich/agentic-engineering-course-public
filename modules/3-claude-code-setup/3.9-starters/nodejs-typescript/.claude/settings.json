@@ -74,7 +74,9 @@
         "./.env"
       ],
       "allowWrite": [
-        "/tmp/build"
+        "/tmp/build",
+        "~/.npm/_cacache",
+        "~/.npm/_logs"
       ]
     },
     "network": {
