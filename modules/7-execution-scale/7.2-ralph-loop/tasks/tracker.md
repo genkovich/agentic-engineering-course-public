@@ -5,7 +5,7 @@
 
 | Story | Wave | Status | Blocked by | Estimate | DoD |
 |---|---|---|---|---|---|
-| T-1 | 1 | done | — | 10m | `pytest -q` зелений + tracker оновлено |
+| T-1 | 1 | todo | — | 10m | `pytest -q` зелений + tracker оновлено |
 
 ## Status legend
 
