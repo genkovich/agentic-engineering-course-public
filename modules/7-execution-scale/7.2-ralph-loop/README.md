@@ -40,7 +40,7 @@ make verify          # RED на чистому checkout: ModuleNotFoundError (ap
 | `make demo-plugin` | Друкує кроки для нативного `/ralph-loop` (плагін `ralph-wiggum`) на тій самій задачі. |
 | `make prep` | Нагадування, як (пере)згенерувати `PROMPT.md` через `/ralph-prep`. |
 | `make demo-beerlms` | Друкує покрокову інструкцію, як навести harness на реальний beer-lms M6 tracker. |
-| `make clean` | Прибрати `app/`, `DONE`, `cost.log`, кеші. |
+| `make clean` | Прибрати `app/`, `DONE`, `cost.log`, кеші. Статус у трекері не скидає: перед повторним прогоном поверни T-1 у `todo` в `tasks/tracker.md`. |
 
 > `make demo` витрачає токени і недетерміноване. Перед запуском перевір `MAX_ITER` у
 > `ralph.sh` і ввімкни алерт на сплеск витрат в Anthropic Console.
@@ -107,6 +107,7 @@ git log --oneline -3 && ls DONE && cat cost.log
 
 ```bash
 make clean                              # reset baseline: прибрати app/, DONE, cost.log
+                                        # і поверни T-1 у todo в tasks/tracker.md, якщо там done
 
 claude
 #   /plugin                             # встановити плагін ralph-wiggum (Anthropic Verified)
