@@ -48,6 +48,20 @@ make inspect-prompts    # prompts/list:   побачиш explain-primitive з а
 
 Кожен таргет сам поставить залежності і збере проект перед запуском Inspector.
 
+Якщо `make` немає (на Windows його зазвичай немає), виконай у цій теці те саме напряму. PowerShell:
+
+```powershell
+npm.cmd install          # поставить залежності з package.json
+npm.cmd run build        # збере src/server.ts у dist/server.js
+
+# кожна з трьох команд запускає зібраний сервер через Inspector і друкує відповідь у JSON
+npx.cmd -y @modelcontextprotocol/inspector --cli node dist/server.js --method tools/list      # список tools
+npx.cmd -y @modelcontextprotocol/inspector --cli node dist/server.js --method resources/list  # список resources
+npx.cmd -y @modelcontextprotocol/inspector --cli node dist/server.js --method prompts/list    # список prompts
+```
+
+На macOS і Linux пиши `npm` і `npx` без `.cmd`.
+
 ## На що дивитись
 
 - У `tools/list` поле `inputSchema` - це згенерована з zod **JSON Schema**: рівно
