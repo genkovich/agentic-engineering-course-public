@@ -25,6 +25,11 @@ Thumbs.db
 node_modules/
 dist/
 build/
+
+# Виняток: у скілі work-with-design-systems (11.5) build це назва режиму, а не результат збірки.
+!modules/11-production/11.5-figma-pencil/skills/work-with-design-systems/references/build/
+!modules/11-production/11.5-figma-pencil/skills/work-with-design-systems/scripts/build/
+
 *.log
 npm-debug.log*
 
