@@ -125,6 +125,10 @@ Generic-кейси їдуть через готовий провайдер `anth
 - Кеш Promptfoo для агентних прогонів - самообман: закешована відповідь
   минулого прогону нічого не каже про сьогоднішню конфігурацію. Тому скрізь
   (локально і в CI) - `--no-cache`.
+- `promptfoo` перевіряє версію `@anthropic-ai/claude-agent-sdk`. Якщо сьют падає з
+  «requires @anthropic-ai/claude-agent-sdk@...», постав версію, яку назвала помилка, з теки кіта:
+  `npm install "@anthropic-ai/claude-agent-sdk@<версія з помилки>" --prefix promptfoo`.
+  Наприклад, `@^0.3.273`.
 
 ## CI/CD (`ci/evals.yml`)
 
