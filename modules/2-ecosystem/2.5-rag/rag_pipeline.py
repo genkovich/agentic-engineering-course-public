@@ -198,7 +198,7 @@ def rag_query(question: str) -> str:
         ],
     )
 
-    answer = response.content[0].text
+    answer = "".join(b.text for b in response.content if b.type == "text")
     print(f"\n🤖 Відповідь Claude:\n{answer}")
     print(f"\n📊 Токени: {response.usage.input_tokens} input, {response.usage.output_tokens} output")
     return answer
