@@ -20,7 +20,9 @@
       ],
       "allowWrite": [
         "/tmp/build",
-        "~/.kube/cache"
+        "~/.kube/cache",
+        "~/.npm/_cacache",
+        "~/.npm/_logs"
       ]
     },
     "network": {
