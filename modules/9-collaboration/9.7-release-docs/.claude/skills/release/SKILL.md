@@ -31,19 +31,19 @@ Nothing here pushes. The pipeline prepares a reviewable working tree; tagging an
 
 Run the four stages **in order**. After each, show the diff (or output) and **pause for the human** before starting the next.
 
-1. **Version.** Follow the `bump-version` protocol: run `./scripts/next-version.sh`, explain which part moved and why, edit the `version` line in `pyproject.toml`, and propose `git tag v<new>`. → **Gate:** show the pyproject diff; the human decides whether to tag now or after reviewing the rest.
+1. **Version.** Follow the `bump-version` protocol: run `./scripts/next-version.sh`, explain which part moved and why, and edit the `version` line in `pyproject.toml`. Do not propose the tag yet: a tag made now points at a commit without the bump. → **Gate:** show the pyproject diff; the human reviews it before the changelog stage.
 2. **Changelog.** Follow the `curate-changelog` protocol: curate `[Unreleased]` in `docs/CHANGELOG.md` from the log since the last tag. → **Gate:** show `git diff docs/CHANGELOG.md`; fewer lines than the log = curated.
 3. **Release notes.** Follow the `release-notes` protocol: print the partner-facing narrative from the same input. → **Gate:** the human reads it next to the changelog (one input, two outputs).
 4. **Doc drift.** Follow the `check-docs-drift` protocol: run `./scripts/check-docs-drift.py`, then propose the `docs/api.md` fix for anything the feature left undocumented. → **Gate:** show `git diff docs/api.md`; re-run the script to confirm exit 0.
 
-At the end, summarize the prepared working tree (version, changelog, notes, doc fix) and restate the one human action left: `git tag v<new> && git push origin v<new>`.
+At the end, summarize the prepared working tree (version, changelog, notes, doc fix) and restate what is left for the human: save the printed notes to a file, commit everything on a release branch, open one PR and merge it. Only after the merge, on the updated `main`, run `git tag v<new>`, then `git push origin v<new>` as two separate commands.
 
 ## Definition of Done
 
 - All four stages ran in order, each producing its artifact in the working tree.
 - A diff (or printed output) was shown after each stage, with a pause for review.
 - Nothing was tagged, committed, or pushed — the working tree is prepared and the tag command is proposed.
-- The final summary lists what changed and the single remaining human action.
+- The final summary lists what changed and the steps left for the human: save the notes, commit, open and merge one PR, then tag the updated `main`.
 
 ## Anti-patterns
 

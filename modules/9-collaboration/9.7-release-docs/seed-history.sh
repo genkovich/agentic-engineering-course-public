@@ -159,4 +159,4 @@ echo "  ./scripts/check-docs-drift.py    # flags NoteBook.filter_by_tag"
 echo
 echo "Next: run the /release orchestrator in a Claude session (or each skill —"
 echo "/bump-version, /curate-changelog, /release-notes, /check-docs-drift), or"
-echo "push to GitHub and 'git tag v0.2.0 && git push origin v0.2.0' to fire CI."
+echo "push to GitHub, merge your release PR, then 'git tag v0.2.0' and 'git push origin v0.2.0' to fire CI."

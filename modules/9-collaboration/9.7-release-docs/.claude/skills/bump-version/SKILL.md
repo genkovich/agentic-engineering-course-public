@@ -41,10 +41,11 @@ This is the **"deterministic script vs agent explains, human applies"** split ma
 
 3. **Apply the number.** Edit the single `version = "X.Y.Z"` line in `pyproject.toml` to the new number. Change nothing else in the file.
 
-4. **Propose the tag — do not create or push it.** Print the exact command for the human to run when they are ready:
+4. **Propose the tag — do not create or push it.** Tell the human to run these commands only after the bump is committed, merged and pulled into the local `main` (a tag made earlier points at a commit without it):
 
    ```
-   git tag v<new> && git push origin v<new>
+   git tag v<new>
+   git push origin v<new>
    ```
 
    The tag is the human's action; pushing it is what fires the release CI.
