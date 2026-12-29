@@ -16,8 +16,10 @@
   },
   "extraKnownMarketplaces": {
     "team-standards": {
-      "source": "github",
-      "repo": "your-org/team-marketplace"
+      "source": {
+        "source": "github",
+        "repo": "your-org/team-marketplace"
+      }
     }
   },
   "enabledPlugins": {
