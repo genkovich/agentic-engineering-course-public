@@ -82,7 +82,7 @@ claude mcp list    # → task-store ... ✔ Connected
 - або через MCP Inspector проти публічного URL:
 
 ```bash
-npx @modelcontextprotocol/inspector --cli \
+npx -y @modelcontextprotocol/inspector --cli \
   --transport http --server-url https://mcp.example.com/mcp \
   --method tools/call --tool-name add_task \
   --tool-arg title="перша жива задача" --tool-arg priority=high

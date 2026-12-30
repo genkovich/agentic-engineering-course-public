@@ -56,6 +56,7 @@
 
 - Свіжа Node.js LTS (24.22.1+ або 26.12.1+): цього вимагає поточний MCP Inspector
 - npm
+- `make` необов'язковий, команди без нього є нижче
 
 API-ключі не потрібні: сервер локальний, нікуди не ходить.
 
@@ -71,6 +72,18 @@ make run-http   # той самий сервер через Streamable HTTP на
 make seed       # покласти кілька демо-задач у data/tasks.json (для deploy-проходу 8.12)
 make clean      # прибрати node_modules, dist, data
 ```
+
+Якщо `make` немає (у Windows PowerShell його немає за замовчуванням), виконай у теці демо ті самі команди напряму:
+
+```powershell
+npm.cmd install     # поставити залежності
+npm.cmd test        # vitest, 22 тести
+npm.cmd run build   # зібрати TypeScript у dist/
+# запустити зібраний сервер через MCP Inspector і показати список його tools
+npx.cmd -y @modelcontextprotocol/inspector --cli node dist/server.js --method tools/list
+```
+
+На macOS і Linux пиши `npm` і `npx` без `.cmd`.
 
 `make run-http` піднімає той самий task-store на `http://localhost:3335/mcp`: уся
 різниця з stdio-варіантом - транспортний wiring у `src/server-http.ts`, секції
@@ -96,10 +109,10 @@ curl localhost:3335/healthz      # → {"ok":true,"tasks":0} - дешева пр
 
 Спершу зібрати: `make build`. Далі два варіанти.
 
-Варіант 1, через CLI (рекомендований, працює з будь-якого проекту):
+Варіант 1, через CLI (рекомендований). Виконай у теці демо, `$PWD` підставить її повний шлях. Сервер буде видно лише в цьому проєкті, тобто в клоні репо курсу. Щоб бачити його в усіх проєктах, додай `--scope user` після `add`:
 
 ```bash
-claude mcp add task-store -- node /абсолютний/шлях/до/8.6-first-mcp-server/dist/server.js
+claude mcp add task-store -- node "$PWD/dist/server.js"
 claude mcp list   # перевірка: task-store ... ✓ Connected
 ```
 
@@ -186,6 +199,8 @@ claude mcp list   # task-store-py ... ✔ Connected
 make inspect-buggy
 ```
 
+Без `make`: `npm run build`, потім `npx -y @modelcontextprotocol/inspector --cli node dist/server.buggy.js --method tools/call --tool-name complete_task --tool-arg id=task-999`.
+
 Очікувана правильна поведінка: `isError: true` з поясненням. Фактична відповідь зламаного сервера:
 
 ```json
@@ -199,7 +214,7 @@ make inspect-buggy
 Той самий буггі-сервер можна відкрити і в UI-режимі Inspector:
 
 ```bash
-npx @modelcontextprotocol/inspector node dist/server.buggy.js
+npx -y @modelcontextprotocol/inspector node dist/server.buggy.js
 ```
 
 ## Source
