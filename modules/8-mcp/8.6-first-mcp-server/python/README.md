@@ -67,7 +67,7 @@ Inspector CLI читає `package.json` з поточної директорії
 
 ```bash
 cd ..   # корінь 8.6-first-mcp-server
-npx @modelcontextprotocol/inspector --cli \
+npx -y @modelcontextprotocol/inspector --cli \
   uv run --directory python server.py --method tools/list
 ```
 
